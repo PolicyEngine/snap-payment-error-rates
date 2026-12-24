@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LawNotice } from "@/components/LawNotice";
 import { DATA } from "@/lib/obbba";
 
 export const metadata: Metadata = {
@@ -40,6 +41,9 @@ export default function Methodology() {
   return (
     <section className="min-h-screen px-5 pb-16 pt-28 md:px-8 md:pt-32">
       <div className="mx-auto w-full max-w-[860px]">
+        <div className="mb-8">
+          <LawNotice />
+        </div>
         <p className="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
           Methodology
         </p>
