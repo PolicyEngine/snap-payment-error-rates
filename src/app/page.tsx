@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ErrorRateExplorer } from "@/components/ErrorRateExplorer";
+import { LawNotice } from "@/components/LawNotice";
 import { DATA, money } from "@/lib/obbba";
 
 export default function Home() {
@@ -8,6 +9,7 @@ export default function Home() {
   return (
     <section className="min-h-screen px-5 pb-12 pt-28 md:px-8 md:pt-32">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8">
+        <LawNotice />
         <div className="grid gap-8 border-b border-[var(--border)] pb-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.15fr)] lg:items-end">
           <div>
             <p className="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
