@@ -1,17 +1,11 @@
 # SNAP payment error rates and the state cost share
 
 PolicyEngine's interactive explorer of FY2025 SNAP payment error rates for all
-53 state agencies, the 0–15% state cost share they trigger under OBBBA §10105
-(7 U.S.C. 2013(a)(2)) beginning FY2028, and — the point of the tool — how much
-of each state's band assignment is statistical noise from the quality-control
-sample. Live at [snap-per-penalty-tool.vercel.app](https://snap-per-penalty-tool.vercel.app).
-
-The statutory cost-share tiers are not hand-coded: they are encoded in
-[RuleSpec](public/rulespec/us/statutes/7/2013/a/2.yaml) and executed in the
-browser by the [Axiom Foundation](https://axiom-foundation.org)'s open-source
-rules engine, which re-derives every state's band and delay assignment from
-the encoded law (the test suite cross-checks the compiled statute against a
-dense rate sweep and all 53 published assignments).
+53 state agencies, the 0–15% state share of benefit costs that each rate would
+mean from FY2030 (7 U.S.C. 2013(a)(2), added by OBBBA §10105 and amended by
+H.R. 11270 §4102), and — the point of the tool — how much of each state's band
+assignment is statistical noise from the quality-control sample. Live at
+[snap-per-penalty-tool.vercel.app](https://snap-per-penalty-tool.vercel.app).
 
 For each state agency it shows:
 
@@ -26,8 +20,9 @@ For each state agency it shows:
   calculation was written, computes band probabilities under a normal
   approximation from FY2023 published rates and standard errors:
   <https://www.brookings.edu/articles/the-snap-state-cost-shift-policy-leaves-the-programs-existence-to-chance/>;
-- FY2028 dollar exposure at the published rate and its noise-weighted
-  expectation, scaled by FY2025 benefit issuance;
+- yearly cost at the published FY2025 rate and its noise-weighted expectation,
+  scaled by FY2025 benefit issuance. FY2027 rates will set the first bills, for
+  FY2030;
 - a sample-size counterfactual slider (SE ∝ 1/√n) showing what larger QC
   reviews would buy in band certainty;
 - a signal-vs-noise diagnostic comparing each state's FY2022–25 year-to-year

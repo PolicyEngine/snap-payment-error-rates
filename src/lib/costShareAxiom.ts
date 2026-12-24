@@ -1,24 +1,22 @@
 /** Browser runtime for the RuleSpec encoding of 7 U.S.C. 2013(a)(2) — the
  * OBBBA state cost share. Compiles the YAML module once and recomputes each
- * state's statutory share and delay determination in-browser on the Axiom
- * rules engine, verifying the app's precomputed assignments against the
+ * state's statutory share in-browser on the Axiom rules engine, verifying the app's precomputed assignments against the
  * encoded law. */
 
 export const COST_SHARE_TARGET = "us:statutes/7/2013/a/2";
 
 const ENTITY = "StateAgency";
 const ENTITY_ID = "state-agency";
-const FY2028 = {
+const FY2030 = {
   period_kind: "custom",
-  name: "fiscal_year_2028",
-  start: "2027-10-01",
-  end: "2028-09-30",
+  name: "fiscal_year_2030",
+  start: "2029-10-01",
+  end: "2030-09-30",
 } as const;
-const INTERVAL = { start: FY2028.start, end: FY2028.end } as const;
+const INTERVAL = { start: FY2030.start, end: FY2030.end } as const;
 
 const OUTPUT = {
   shareRate: `${COST_SHARE_TARGET}#state_share_rate`,
-  delayed: `${COST_SHARE_TARGET}#delayed_implementation`,
   shareAmount: `${COST_SHARE_TARGET}#state_share_amount`,
 } as const;
 
@@ -29,20 +27,13 @@ type ScalarValue =
   | { kind: "text"; value: string }
   | { kind: "date"; value: string };
 
-type OutputValue =
-  | {
-      kind: "scalar";
-      name: string;
-      dtype: string;
-      unit: string | null;
-      value: ScalarValue;
-    }
-  | {
-      kind: "judgment";
-      name: string;
-      unit: string | null;
-      outcome: "holds" | "not_holds";
-    };
+type OutputValue = {
+  kind: "scalar";
+  name: string;
+  dtype: string;
+  unit: string | null;
+  value: ScalarValue;
+};
 
 type ExecutionResponse = {
   results: Array<{ outputs: Record<string, OutputValue> }>;
@@ -59,7 +50,6 @@ type AxiomWasmModule = {
 
 export type CostShareResult = {
   shareRate: number;
-  delayed: boolean;
   shareAmount: number;
 };
 
@@ -131,8 +121,8 @@ export function buildCostShareRequest(perPercent: number, allotments: number) {
     queries: [
       {
         entity_id: ENTITY_ID,
-        period: FY2028,
-        outputs: [OUTPUT.shareRate, OUTPUT.delayed, OUTPUT.shareAmount],
+        period: FY2030,
+        outputs: [OUTPUT.shareRate, OUTPUT.shareAmount],
       },
     ],
   };
@@ -156,7 +146,6 @@ function runRequest(
   }
   return {
     shareRate: readDecimal(outputs[OUTPUT.shareRate]),
-    delayed: readJudgment(outputs[OUTPUT.delayed]),
     shareAmount: readDecimal(outputs[OUTPUT.shareAmount]),
   };
 }
@@ -168,13 +157,6 @@ function readDecimal(output: OutputValue | undefined): number {
   if (output.value.kind === "decimal") return Number(output.value.value);
   if (output.value.kind === "integer") return output.value.value;
   throw new Error(`Expected numeric output, received ${output.value.kind}.`);
-}
-
-function readJudgment(output: OutputValue | undefined): boolean {
-  if (!output || output.kind !== "judgment") {
-    throw new Error("Expected a judgment output from Axiom.");
-  }
-  return output.outcome === "holds";
 }
 
 function stableDecimal(value: number): string {
