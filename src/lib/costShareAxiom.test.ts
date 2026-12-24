@@ -19,7 +19,6 @@ type Wasm = {
 
 let run: (perPercent: number, allotments: number) => {
   shareRate: number;
-  delayed: boolean;
   shareAmount: number;
 };
 
@@ -52,9 +51,6 @@ beforeAll(async () => {
       Number(outputs[`${COST_SHARE_TARGET}#${name}`].value.value);
     return {
       shareRate: decimal("state_share_rate"),
-      delayed:
-        outputs[`${COST_SHARE_TARGET}#delayed_implementation`].outcome ===
-        "holds",
       shareAmount: decimal("state_share_amount"),
     };
   };
@@ -62,22 +58,21 @@ beforeAll(async () => {
 
 describe("RuleSpec encoding of 7 USC 2013(a)(2) on the Axiom engine", () => {
   it("matches the statutory tiers at every boundary", () => {
-    const cases: Array<[number, number, boolean]> = [
-      [0, 0, false],
-      [5.99, 0, false],
-      [6, 0.05, false],
-      [7.99, 0.05, false],
-      [8, 0.1, false],
-      [9.99, 0.1, false],
-      [10, 0.15, false],
-      [13.32, 0.15, false],
-      [13.34, 0.15, true],
-      [23.15, 0.15, true],
+    const cases: Array<[number, number]> = [
+      [0, 0],
+      [5.99, 0],
+      [6, 0.05],
+      [7.99, 0.05],
+      [8, 0.1],
+      [9.99, 0.1],
+      [10, 0.15],
+      [13.32, 0.15],
+      [13.34, 0.15],
+      [23.15, 0.15],
     ];
-    for (const [per, share, delayed] of cases) {
+    for (const [per, share] of cases) {
       const result = run(per, 1e9);
       expect(result.shareRate, `share at ${per}`).toBeCloseTo(share, 10);
-      expect(result.delayed, `delay at ${per}`).toBe(delayed);
       expect(result.shareAmount, `amount at ${per}`).toBeCloseTo(
         share * 1e9,
         2,
@@ -98,7 +93,6 @@ describe("RuleSpec encoding of 7 USC 2013(a)(2) on the Axiom engine", () => {
     for (const s of DATA.states) {
       const result = run(s.fy2025.per, s.issuanceFY2025);
       expect(result.shareRate, s.name).toBeCloseTo(s.share, 10);
-      expect(result.delayed, s.name).toBe(s.delayedFY2028);
     }
   });
 });

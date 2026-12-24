@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated": "2026-07-09",
-  "statute": "7 U.S.C. 2013(a)(2), as added by Pub. L. 119-21 \u00a710105 (OBBBA)",
+  "generated": "2026-12-24",
+  "statute": "7 U.S.C. 2013(a)(2), as added by Pub. L. 119-21 \u00a710105 (OBBBA) and amended by H.R. 11270 \u00a74102",
   "bins": [
    {
     "range": "<6%",
@@ -20,8 +20,7 @@
     "share": 0.15
    }
   ],
-  "delayRule": "PER \u00d7 1.5 \u2265 20% (\u226513.33%) in FY2025 delays a state's first cost-share year to FY2029; in FY2026, to FY2030 (7 U.S.C. 2013(a)(2)(B)(iii)).",
-  "electionRule": "FY2028 uses the state's FY2025 or FY2026 PER at the state's election; FY2029+ uses the third preceding fiscal year (7 U.S.C. 2013(a)(2)(B)(ii)).",
+  "rateYearRule": "From FY2030, each fiscal year uses the state's PER for the third preceding fiscal year, so the FY2027 PER sets the FY2030 share (7 U.S.C. 2013(a)(2)(B)(ii)).",
   "perSource": "FNS/FNA SNAP payment error rate tables, FY2017\u201319 and FY2022\u201325 (FY2020\u201321 not published under COVID QC waivers).",
   "issuanceSource": "FNA National Data Bank, SNAP monthly state benefit summary FY2025 (P-EBT excluded), data as of 2026-06-12.",
   "seSource": "Bootstrap (B=1000) of the dollar-weighted error ratio on the FY2024 SNAP QC public-use file (n=44,891), FY2024 $56 tolerance applied; state CVs scaled to official FY2025 rates.",
@@ -44,18 +43,8 @@
    "per": 10.62
   },
   "issuanceFY2025": 95747737224,
-  "totalPointCostFY2028": 9385154928,
-  "totalExpectedCostFY2028": 8306265874,
-  "totalPointCostSteadyState": 11107148783,
-  "delayedStatesFY2028": [
-   "AK",
-   "DE",
-   "DC",
-   "GA",
-   "IL",
-   "NM",
-   "OR"
-  ]
+  "totalPointCost": 11107148783,
+  "totalExpectedCost": 11061469623
  },
  "states": [
   {
@@ -88,19 +77,15 @@
     11.28
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0448,
     "b8to10": 0.6592,
-    "b10to13_33": 0.296,
-    "gte13_33": 0.0
+    "gte10": 0.296
    },
    "flipProb": 0.3408,
-   "pointCostFY2028": 172996360,
-   "expectedCostFY2028": 194715170,
-   "pointCostSteadyState": 172996360,
-   "expectedCostSteadyState": 194717845,
+   "pointCost": 172996360,
+   "expectedCost": 194717845,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -109,10 +94,9 @@
       "lt6": 0.0027,
       "b6to8": 0.1123,
       "b8to10": 0.5326,
-      "b10to13_33": 0.351,
-      "gte13_33": 0.0013
+      "gte10": 0.3523
      },
-     "expectedFY2028": 192949440,
+     "expectedCost": 193291243,
      "flipProb": 0.4674
     },
     {
@@ -122,10 +106,9 @@
       "lt6": 0.0,
       "b6to8": 0.0448,
       "b8to10": 0.6592,
-      "b10to13_33": 0.296,
-      "gte13_33": 0.0
+      "gte10": 0.296
      },
-     "expectedFY2028": 194715170,
+     "expectedCost": 194718900,
      "flipProb": 0.3408
     },
     {
@@ -135,10 +118,9 @@
       "lt6": 0.0,
       "b6to8": 0.0082,
       "b8to10": 0.7676,
-      "b10to13_33": 0.2242,
-      "gte13_33": 0.0
+      "gte10": 0.2242
      },
-     "expectedFY2028": 191683052,
+     "expectedCost": 191677221,
      "flipProb": 0.2324
     },
     {
@@ -148,10 +130,9 @@
       "lt6": 0.0,
       "b6to8": 0.0003,
       "b8to10": 0.8578,
-      "b10to13_33": 0.1419,
-      "gte13_33": 0.0
+      "gte10": 0.1419
      },
-     "expectedFY2028": 185237805,
+     "expectedCost": 185248182,
      "flipProb": 0.1422
     }
    ],
@@ -197,19 +178,15 @@
     31.02
    ],
    "share": 0.15,
-   "delayedFY2028": true,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0001,
     "b8to10": 0.0004,
-    "b10to13_33": 0.0067,
-    "gte13_33": 0.9928
+    "gte10": 0.9995
    },
-   "flipProb": 0.0072,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 259815,
-   "pointCostSteadyState": 37001831,
-   "expectedCostSteadyState": 36994236,
+   "flipProb": 0.0005,
+   "pointCost": 37001831,
+   "expectedCost": 36994236,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -218,11 +195,10 @@
       "lt6": 0.0012,
       "b6to8": 0.0025,
       "b8to10": 0.0065,
-      "b10to13_33": 0.0316,
-      "gte13_33": 0.9582
+      "gte10": 0.9898
      },
-     "expectedFY2028": 1360167,
-     "flipProb": 0.0418
+     "expectedCost": 36813732,
+     "flipProb": 0.0102
     },
     {
      "k": 1.0,
@@ -231,11 +207,10 @@
       "lt6": 0.0,
       "b6to8": 0.0001,
       "b8to10": 0.0004,
-      "b10to13_33": 0.0067,
-      "gte13_33": 0.9928
+      "gte10": 0.9995
      },
-     "expectedFY2028": 259815,
-     "flipProb": 0.0072
+     "expectedCost": 36994230,
+     "flipProb": 0.0005
     },
     {
      "k": 2.0,
@@ -244,11 +219,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0003,
-      "gte13_33": 0.9997
+      "gte10": 1.0
      },
-     "expectedFY2028": 10013,
-     "flipProb": 0.0003
+     "expectedCost": 37001808,
+     "flipProb": 0.0
     },
     {
      "k": 4.0,
@@ -257,10 +231,9 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 1.0
+      "gte10": 1.0
      },
-     "expectedFY2028": 19,
+     "expectedCost": 37001831,
      "flipProb": 0.0
     }
    ],
@@ -306,19 +279,15 @@
     13.3
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0001,
     "b6to8": 0.014,
     "b8to10": 0.2512,
-    "b10to13_33": 0.7113,
-    "gte13_33": 0.0235
+    "gte10": 0.7348
    },
-   "flipProb": 0.2887,
-   "pointCostFY2028": 293397922,
-   "expectedCostFY2028": 259190509,
-   "pointCostSteadyState": 293397922,
-   "expectedCostSteadyState": 266078692,
+   "flipProb": 0.2652,
+   "pointCost": 293397922,
+   "expectedCost": 266078692,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -327,11 +296,10 @@
       "lt6": 0.0039,
       "b6to8": 0.0564,
       "b8to10": 0.2684,
-      "b10to13_33": 0.5913,
-      "gte13_33": 0.08
+      "gte10": 0.6713
      },
-     "expectedFY2028": 231500198,
-     "flipProb": 0.4087
+     "expectedCost": 254989720,
+     "flipProb": 0.3287
     },
     {
      "k": 1.0,
@@ -340,11 +308,10 @@
       "lt6": 0.0001,
       "b6to8": 0.014,
       "b8to10": 0.2512,
-      "b10to13_33": 0.7113,
-      "gte13_33": 0.0235
+      "gte10": 0.7348
      },
-     "expectedFY2028": 259190509,
-     "flipProb": 0.2887
+     "expectedCost": 266081757,
+     "flipProb": 0.2652
     },
     {
      "k": 2.0,
@@ -353,11 +320,10 @@
       "lt6": 0.0,
       "b6to8": 0.001,
       "b8to10": 0.1865,
-      "b10to13_33": 0.81,
-      "gte13_33": 0.0025
+      "gte10": 0.8125
      },
-     "expectedFY2028": 274242804,
-     "flipProb": 0.19
+     "expectedCost": 274961235,
+     "flipProb": 0.1875
     },
     {
      "k": 4.0,
@@ -366,10 +332,9 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.1048,
-      "b10to13_33": 0.8952,
-      "gte13_33": 0.0
+      "gte10": 0.8952
      },
-     "expectedFY2028": 283139353,
+     "expectedCost": 283134715,
      "flipProb": 0.1048
     }
    ],
@@ -415,19 +380,15 @@
     11.2
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0106,
     "b6to8": 0.2426,
     "b8to10": 0.5825,
-    "b10to13_33": 0.1643,
-    "gte13_33": 0.0001
+    "gte10": 0.1644
    },
    "flipProb": 0.4175,
-   "pointCostFY2028": 50672452,
-   "expectedCostFY2028": 48149296,
-   "pointCostSteadyState": 50672452,
-   "expectedCostSteadyState": 48157112,
+   "pointCost": 50672452,
+   "expectedCost": 48157112,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -436,10 +397,9 @@
       "lt6": 0.0515,
       "b6to8": 0.2677,
       "b8to10": 0.4359,
-      "b10to13_33": 0.2406,
-      "gte13_33": 0.0043
+      "gte10": 0.2449
      },
-     "expectedFY2028": 47157377,
+     "expectedCost": 47487559,
      "flipProb": 0.5641
     },
     {
@@ -449,10 +409,9 @@
       "lt6": 0.0106,
       "b6to8": 0.2426,
       "b8to10": 0.5825,
-      "b10to13_33": 0.1643,
-      "gte13_33": 0.0001
+      "gte10": 0.1644
      },
-     "expectedFY2028": 48149296,
+     "expectedCost": 48156811,
      "flipProb": 0.4175
     },
     {
@@ -462,10 +421,9 @@
       "lt6": 0.0006,
       "b6to8": 0.173,
       "b8to10": 0.7428,
-      "b10to13_33": 0.0836,
-      "gte13_33": 0.0
+      "gte10": 0.0836
      },
-     "expectedFY2028": 48378977,
+     "expectedCost": 48378645,
      "flipProb": 0.2572
     },
     {
@@ -475,10 +433,9 @@
       "lt6": 0.0,
       "b6to8": 0.0919,
       "b8to10": 0.8827,
-      "b10to13_33": 0.0254,
-      "gte13_33": 0.0
+      "gte10": 0.0254
      },
-     "expectedFY2028": 48988761,
+     "expectedCost": 48990031,
      "flipProb": 0.1173
     }
    ],
@@ -524,19 +481,15 @@
     13.02
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.003,
     "b8to10": 0.189,
-    "b10to13_33": 0.7958,
-    "gte13_33": 0.0122
+    "gte10": 0.808
    },
-   "flipProb": 0.2042,
-   "pointCostFY2028": 1882804089,
-   "expectedCostFY2028": 1737344851,
-   "pointCostSteadyState": 1882804089,
-   "expectedCostSteadyState": 1760384504,
+   "flipProb": 0.192,
+   "pointCost": 1882804089,
+   "expectedCost": 1760384504,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -545,11 +498,10 @@
       "lt6": 0.0006,
       "b6to8": 0.0257,
       "b8to10": 0.2429,
-      "b10to13_33": 0.6751,
-      "gte13_33": 0.0558
+      "gte10": 0.7309
      },
-     "expectedFY2028": 1591979183,
-     "flipProb": 0.3249
+     "expectedCost": 1697089160,
+     "flipProb": 0.2691
     },
     {
      "k": 1.0,
@@ -558,11 +510,10 @@
       "lt6": 0.0,
       "b6to8": 0.003,
       "b8to10": 0.189,
-      "b10to13_33": 0.7958,
-      "gte13_33": 0.0122
+      "gte10": 0.808
      },
-     "expectedFY2028": 1737344851,
-     "flipProb": 0.2042
+     "expectedCost": 1760436117,
+     "flipProb": 0.192
     },
     {
      "k": 2.0,
@@ -571,11 +522,10 @@
       "lt6": 0.0,
       "b6to8": 0.0001,
       "b8to10": 0.1091,
-      "b10to13_33": 0.8901,
-      "gte13_33": 0.0007
+      "gte10": 0.8908
      },
-     "expectedFY2028": 1812892589,
-     "flipProb": 0.1099
+     "expectedCost": 1814354002,
+     "flipProb": 0.1092
     },
     {
      "k": 4.0,
@@ -584,10 +534,9 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0408,
-      "b10to13_33": 0.9592,
-      "gte13_33": 0.0
+      "gte10": 0.9592
      },
-     "expectedFY2028": 1857166889,
+     "expectedCost": 1857203218,
      "flipProb": 0.0408
     }
    ],
@@ -633,19 +582,15 @@
     12.5
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0004,
     "b6to8": 0.0441,
     "b8to10": 0.4263,
-    "b10to13_33": 0.525,
-    "gte13_33": 0.0042
+    "gte10": 0.5292
    },
-   "flipProb": 0.475,
-   "pointCostFY2028": 213020640,
-   "expectedCostFY2028": 175509119,
-   "pointCostSteadyState": 213020640,
-   "expectedCostSteadyState": 176395862,
+   "flipProb": 0.4708,
+   "pointCost": 213020640,
+   "expectedCost": 176395862,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -654,11 +599,10 @@
       "lt6": 0.0093,
       "b6to8": 0.1053,
       "b8to10": 0.3647,
-      "b10to13_33": 0.4896,
-      "gte13_33": 0.031
+      "gte10": 0.5206
      },
-     "expectedFY2028": 163570812,
-     "flipProb": 0.5104
+     "expectedCost": 170186900,
+     "flipProb": 0.4794
     },
     {
      "k": 1.0,
@@ -667,11 +611,10 @@
       "lt6": 0.0004,
       "b6to8": 0.0441,
       "b8to10": 0.4263,
-      "b10to13_33": 0.525,
-      "gte13_33": 0.0042
+      "gte10": 0.5292
      },
-     "expectedFY2028": 175509119,
-     "flipProb": 0.475
+     "expectedCost": 176398070,
+     "flipProb": 0.4708
     },
     {
      "k": 2.0,
@@ -680,11 +623,10 @@
       "lt6": 0.0,
       "b6to8": 0.0081,
       "b8to10": 0.4507,
-      "b10to13_33": 0.5411,
-      "gte13_33": 0.0001
+      "gte10": 0.5412
      },
-     "expectedFY2028": 179850005,
-     "flipProb": 0.4589
+     "expectedCost": 179871614,
+     "flipProb": 0.4588
     },
     {
      "k": 4.0,
@@ -693,10 +635,9 @@
       "lt6": 0.0,
       "b6to8": 0.0003,
       "b8to10": 0.4415,
-      "b10to13_33": 0.5582,
-      "gte13_33": 0.0
+      "gte10": 0.5582
      },
-     "expectedFY2028": 181626754,
+     "expectedCost": 181623893,
      "flipProb": 0.4418
     }
    ],
@@ -742,19 +683,15 @@
     10.75
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0001,
     "b6to8": 0.1017,
     "b8to10": 0.7588,
-    "b10to13_33": 0.1394,
-    "gte13_33": 0.0
+    "gte10": 0.1394
    },
    "flipProb": 0.2412,
-   "pointCostFY2028": 84990023,
-   "expectedCostFY2028": 86581786,
-   "pointCostSteadyState": 84990023,
-   "expectedCostSteadyState": 86581822,
+   "pointCost": 84990023,
+   "expectedCost": 86581822,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -763,10 +700,9 @@
       "lt6": 0.0052,
       "b6to8": 0.1792,
       "b8to10": 0.5937,
-      "b10to13_33": 0.2217,
-      "gte13_33": 0.0002
+      "gte10": 0.2219
      },
-     "expectedFY2028": 86340776,
+     "expectedCost": 86367046,
      "flipProb": 0.4063
     },
     {
@@ -776,10 +712,9 @@
       "lt6": 0.0001,
       "b6to8": 0.1017,
       "b8to10": 0.7588,
-      "b10to13_33": 0.1394,
-      "gte13_33": 0.0
+      "gte10": 0.1394
      },
-     "expectedFY2028": 86581786,
+     "expectedCost": 86582097,
      "flipProb": 0.2412
     },
     {
@@ -789,10 +724,9 @@
       "lt6": 0.0,
       "b6to8": 0.0361,
       "b8to10": 0.9011,
-      "b10to13_33": 0.0628,
-      "gte13_33": 0.0
+      "gte10": 0.0628
      },
-     "expectedFY2028": 86125597,
+     "expectedCost": 86126513,
      "flipProb": 0.0989
     },
     {
@@ -802,10 +736,9 @@
       "lt6": 0.0,
       "b6to8": 0.0055,
       "b8to10": 0.9793,
-      "b10to13_33": 0.0152,
-      "gte13_33": 0.0
+      "gte10": 0.0152
      },
-     "expectedFY2028": 85400458,
+     "expectedCost": 85401421,
      "flipProb": 0.0207
     }
    ],
@@ -851,19 +784,15 @@
     19.59
    ],
    "share": 0.15,
-   "delayedFY2028": true,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0,
     "b8to10": 0.0005,
-    "b10to13_33": 0.0722,
-    "gte13_33": 0.9272
+    "gte10": 0.9994
    },
-   "flipProb": 0.0728,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 2835375,
-   "pointCostSteadyState": 39060592,
-   "expectedCostSteadyState": 39053627,
+   "flipProb": 0.0006,
+   "pointCost": 39060592,
+   "expectedCost": 39053627,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -872,11 +801,10 @@
       "lt6": 0.0001,
       "b6to8": 0.001,
       "b8to10": 0.0093,
-      "b10to13_33": 0.1414,
-      "gte13_33": 0.8483
+      "gte10": 0.9897
      },
-     "expectedFY2028": 5777528,
-     "flipProb": 0.1517
+     "expectedCost": 38912777,
+     "flipProb": 0.0103
     },
     {
      "k": 1.0,
@@ -885,11 +813,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0005,
-      "b10to13_33": 0.0722,
-      "gte13_33": 0.9272
+      "gte10": 0.9994
      },
-     "expectedFY2028": 2835375,
-     "flipProb": 0.0728
+     "expectedCost": 39053634,
+     "flipProb": 0.0006
     },
     {
      "k": 2.0,
@@ -898,11 +825,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0198,
-      "gte13_33": 0.9802
+      "gte10": 1.0
      },
-     "expectedFY2028": 772495,
-     "flipProb": 0.0198
+     "expectedCost": 39060568,
+     "flipProb": 0.0
     },
     {
      "k": 4.0,
@@ -911,11 +837,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0018,
-      "gte13_33": 0.9982
+      "gte10": 1.0
      },
-     "expectedFY2028": 70369,
-     "flipProb": 0.0018
+     "expectedCost": 39060592,
+     "flipProb": 0.0
     }
    ],
    "yoy": {
@@ -960,19 +885,15 @@
     21.31
    ],
    "share": 0.15,
-   "delayedFY2028": true,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0,
     "b8to10": 0.0,
-    "b10to13_33": 0.0,
-    "gte13_33": 1.0
+    "gte10": 1.0
    },
    "flipProb": 0.0,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 2030,
-   "pointCostSteadyState": 48688162,
-   "expectedCostSteadyState": 48688162,
+   "pointCost": 48688162,
+   "expectedCost": 48688162,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -981,11 +902,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0027,
-      "gte13_33": 0.9973
+      "gte10": 1.0
      },
-     "expectedFY2028": 131424,
-     "flipProb": 0.0027
+     "expectedCost": 48688112,
+     "flipProb": 0.0
     },
     {
      "k": 1.0,
@@ -994,10 +914,9 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 1.0
+      "gte10": 1.0
      },
-     "expectedFY2028": 2030,
+     "expectedCost": 48688162,
      "flipProb": 0.0
     },
     {
@@ -1007,10 +926,9 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 1.0
+      "gte10": 1.0
      },
-     "expectedFY2028": 1,
+     "expectedCost": 48688162,
      "flipProb": 0.0
     },
     {
@@ -1020,10 +938,9 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 1.0
+      "gte10": 1.0
      },
-     "expectedFY2028": 0,
+     "expectedCost": 48688162,
      "flipProb": 0.0
     }
    ],
@@ -1069,19 +986,15 @@
     15.31
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0,
     "b8to10": 0.0064,
-    "b10to13_33": 0.6133,
-    "gte13_33": 0.3803
+    "gte10": 0.9936
    },
-   "flipProb": 0.3867,
-   "pointCostFY2028": 1025520157,
-   "expectedCostFY2028": 633275995,
-   "pointCostSteadyState": 1025520157,
-   "expectedCostSteadyState": 1023329329,
+   "flipProb": 0.0064,
+   "pointCost": 1025520157,
+   "expectedCost": 1023329329,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -1090,11 +1003,10 @@
       "lt6": 0.0,
       "b6to8": 0.0016,
       "b8to10": 0.0376,
-      "b10to13_33": 0.5461,
-      "gte13_33": 0.4147
+      "gte10": 0.9608
      },
-     "expectedFY2028": 586248975,
-     "flipProb": 0.4539
+     "expectedCost": 1011577536,
+     "flipProb": 0.0392
     },
     {
      "k": 1.0,
@@ -1103,11 +1015,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0064,
-      "b10to13_33": 0.6133,
-      "gte13_33": 0.3803
+      "gte10": 0.9936
      },
-     "expectedFY2028": 633275995,
-     "flipProb": 0.3867
+     "expectedCost": 1023328535,
+     "flipProb": 0.0064
     },
     {
      "k": 2.0,
@@ -1116,11 +1027,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0002,
-      "b10to13_33": 0.6665,
-      "gte13_33": 0.3333
+      "gte10": 0.9998
      },
-     "expectedFY2028": 683606509,
-     "flipProb": 0.3335
+     "expectedCost": 1025446106,
+     "flipProb": 0.0002
     },
     {
      "k": 4.0,
@@ -1129,11 +1039,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.7288,
-      "gte13_33": 0.2712
+      "gte10": 1.0
      },
-     "expectedFY2028": 747382778,
-     "flipProb": 0.2712
+     "expectedCost": 1025520050,
+     "flipProb": 0.0
     }
    ],
    "yoy": {
@@ -1178,19 +1087,15 @@
     17.89
    ],
    "share": 0.15,
-   "delayedFY2028": true,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0,
     "b8to10": 0.0001,
-    "b10to13_33": 0.0847,
-    "gte13_33": 0.9152
+    "gte10": 0.9999
    },
-   "flipProb": 0.0848,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 44655736,
-   "pointCostSteadyState": 526746112,
-   "expectedCostSteadyState": 526734052,
+   "flipProb": 0.0001,
+   "pointCost": 526746112,
+   "expectedCost": 526734052,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -1199,11 +1104,10 @@
       "lt6": 0.0,
       "b6to8": 0.0001,
       "b8to10": 0.0034,
-      "b10to13_33": 0.1622,
-      "gte13_33": 0.8343
+      "gte10": 0.9965
      },
-     "expectedFY2028": 86661288,
-     "flipProb": 0.1657
+     "expectedCost": 526114436,
+     "flipProb": 0.0035
     },
     {
      "k": 1.0,
@@ -1212,11 +1116,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0001,
-      "b10to13_33": 0.0847,
-      "gte13_33": 0.9152
+      "gte10": 0.9999
      },
-     "expectedFY2028": 44655736,
-     "flipProb": 0.0848
+     "expectedCost": 526734099,
+     "flipProb": 0.0001
     },
     {
      "k": 2.0,
@@ -1225,11 +1128,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.026,
-      "gte13_33": 0.974
+      "gte10": 1.0
      },
-     "expectedFY2028": 13718331,
-     "flipProb": 0.026
+     "expectedCost": 526746106,
+     "flipProb": 0.0
     },
     {
      "k": 4.0,
@@ -1238,11 +1140,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.003,
-      "gte13_33": 0.997
+      "gte10": 1.0
      },
-     "expectedFY2028": 1584070,
-     "flipProb": 0.003
+     "expectedCost": 526746112,
+     "flipProb": 0.0
     }
    ],
    "yoy": {
@@ -1287,19 +1188,15 @@
     17.08
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0189,
     "b6to8": 0.0699,
     "b8to10": 0.179,
-    "b10to13_33": 0.4563,
-    "gte13_33": 0.2759
+    "gte10": 0.7322
    },
-   "flipProb": 0.5437,
-   "pointCostFY2028": 19489471,
-   "expectedCostFY2028": 11673028,
-   "pointCostSteadyState": 19489471,
-   "expectedCostSteadyState": 17049916,
+   "flipProb": 0.2678,
+   "pointCost": 19489471,
+   "expectedCost": 17049916,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -1308,11 +1205,10 @@
       "lt6": 0.0698,
       "b6to8": 0.0994,
       "b8to10": 0.1607,
-      "b10to13_33": 0.3328,
-      "gte13_33": 0.3374
+      "gte10": 0.6702
      },
-     "expectedFY2028": 9219020,
-     "flipProb": 0.6672
+     "expectedCost": 15794815,
+     "flipProb": 0.3298
     },
     {
      "k": 1.0,
@@ -1321,11 +1217,10 @@
       "lt6": 0.0189,
       "b6to8": 0.0699,
       "b8to10": 0.179,
-      "b10to13_33": 0.4563,
-      "gte13_33": 0.2759
+      "gte10": 0.7322
      },
-     "expectedFY2028": 11673028,
-     "flipProb": 0.5437
+     "expectedCost": 17049400,
+     "flipProb": 0.2678
     },
     {
      "k": 2.0,
@@ -1334,11 +1229,10 @@
       "lt6": 0.0017,
       "b6to8": 0.0266,
       "b8to10": 0.1622,
-      "b10to13_33": 0.6095,
-      "gte13_33": 0.2
+      "gte10": 0.8095
      },
-     "expectedFY2028": 14159259,
-     "flipProb": 0.3905
+     "expectedCost": 18056812,
+     "flipProb": 0.1905
     },
     {
      "k": 4.0,
@@ -1347,11 +1241,10 @@
       "lt6": 0.0,
       "b6to8": 0.0035,
       "b8to10": 0.1042,
-      "b10to13_33": 0.7753,
-      "gte13_33": 0.117
+      "gte10": 0.8923
      },
-     "expectedFY2028": 16487001,
-     "flipProb": 0.2247
+     "expectedCost": 18767209,
+     "flipProb": 0.1077
     }
    ],
    "yoy": {
@@ -1396,19 +1289,15 @@
     14.01
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0009,
     "b6to8": 0.031,
     "b8to10": 0.2477,
-    "b10to13_33": 0.6576,
-    "gte13_33": 0.0628
+    "gte10": 0.7204
    },
-   "flipProb": 0.3424,
-   "pointCostFY2028": 103043766,
-   "expectedCostFY2028": 85842832,
-   "pointCostSteadyState": 103043766,
-   "expectedCostSteadyState": 92312326,
+   "flipProb": 0.2796,
+   "pointCost": 103043766,
+   "expectedCost": 92312326,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -1417,11 +1306,10 @@
       "lt6": 0.0136,
       "b6to8": 0.0814,
       "b8to10": 0.2448,
-      "b10to13_33": 0.5208,
-      "gte13_33": 0.1394
+      "gte10": 0.6602
      },
-     "expectedFY2028": 73279266,
-     "flipProb": 0.4792
+     "expectedCost": 87640786,
+     "flipProb": 0.3398
     },
     {
      "k": 1.0,
@@ -1430,11 +1318,10 @@
       "lt6": 0.0009,
       "b6to8": 0.031,
       "b8to10": 0.2477,
-      "b10to13_33": 0.6576,
-      "gte13_33": 0.0628
+      "gte10": 0.7204
      },
-     "expectedFY2028": 85842832,
-     "flipProb": 0.3424
+     "expectedCost": 92315813,
+     "flipProb": 0.2796
     },
     {
      "k": 2.0,
@@ -1443,11 +1330,10 @@
       "lt6": 0.0,
       "b6to8": 0.0044,
       "b8to10": 0.2001,
-      "b10to13_33": 0.7804,
-      "gte13_33": 0.0151
+      "gte10": 0.7955
      },
-     "expectedFY2028": 94310212,
-     "flipProb": 0.2196
+     "expectedCost": 95870887,
+     "flipProb": 0.2045
     },
     {
      "k": 4.0,
@@ -1456,11 +1342,10 @@
       "lt6": 0.0,
       "b6to8": 0.0001,
       "b8to10": 0.1213,
-      "b10to13_33": 0.8775,
-      "gte13_33": 0.0011
+      "gte10": 0.8786
      },
-     "expectedFY2028": 98756879,
-     "flipProb": 0.1225
+     "expectedCost": 98866813,
+     "flipProb": 0.1214
     }
    ],
    "yoy": {
@@ -1505,19 +1390,15 @@
     5.08
    ],
    "share": 0.0,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.9997,
     "b6to8": 0.0003,
     "b8to10": 0.0,
-    "b10to13_33": 0.0,
-    "gte13_33": 0.0
+    "gte10": 0.0
    },
    "flipProb": 0.0003,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 4579,
-   "pointCostSteadyState": 0,
-   "expectedCostSteadyState": 4579,
+   "pointCost": 0,
+   "expectedCost": 4579,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -1526,10 +1407,9 @@
       "lt6": 0.9921,
       "b6to8": 0.0079,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 112919,
+     "expectedCost": 113309,
      "flipProb": 0.0079
     },
     {
@@ -1539,10 +1419,9 @@
       "lt6": 0.9997,
       "b6to8": 0.0003,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 4579,
+     "expectedCost": 4606,
      "flipProb": 0.0003
     },
     {
@@ -1552,10 +1431,9 @@
       "lt6": 1.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 10,
+     "expectedCost": 10,
      "flipProb": 0.0
     },
     {
@@ -1565,10 +1443,9 @@
       "lt6": 1.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 0,
+     "expectedCost": 0,
      "flipProb": 0.0
     }
    ],
@@ -1614,19 +1491,15 @@
     17.46
    ],
    "share": 0.15,
-   "delayedFY2028": true,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0,
     "b8to10": 0.0005,
-    "b10to13_33": 0.1737,
-    "gte13_33": 0.8258
+    "gte10": 0.9995
    },
-   "flipProb": 0.1742,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 116329205,
-   "pointCostSteadyState": 668375563,
-   "expectedCostSteadyState": 668257859,
+   "flipProb": 0.0005,
+   "pointCost": 668375563,
+   "expectedCost": 668257859,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -1635,11 +1508,10 @@
       "lt6": 0.0,
       "b6to8": 0.0005,
       "b8to10": 0.0098,
-      "b10to13_33": 0.2434,
-      "gte13_33": 0.7463
+      "gte10": 0.9897
      },
-     "expectedFY2028": 167151900,
-     "flipProb": 0.2537
+     "expectedCost": 665981931,
+     "flipProb": 0.0103
     },
     {
      "k": 1.0,
@@ -1648,11 +1520,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0005,
-      "b10to13_33": 0.1737,
-      "gte13_33": 0.8258
+      "gte10": 0.9995
      },
-     "expectedFY2028": 116329205,
-     "flipProb": 0.1742
+     "expectedCost": 668257493,
+     "flipProb": 0.0005
     },
     {
      "k": 2.0,
@@ -1661,11 +1532,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0924,
-      "gte13_33": 0.9076
+      "gte10": 1.0
      },
-     "expectedFY2028": 61773705,
-     "flipProb": 0.0924
+     "expectedCost": 668375162,
+     "flipProb": 0.0
     },
     {
      "k": 4.0,
@@ -1674,11 +1544,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0304,
-      "gte13_33": 0.9696
+      "gte10": 1.0
      },
-     "expectedFY2028": 20306549,
-     "flipProb": 0.0304
+     "expectedCost": 668375563,
+     "flipProb": 0.0
     }
    ],
    "yoy": {
@@ -1723,19 +1592,15 @@
     11.65
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0321,
     "b8to10": 0.5628,
-    "b10to13_33": 0.4049,
-    "gte13_33": 0.0001
+    "gte10": 0.405
    },
    "flipProb": 0.4372,
-   "pointCostFY2028": 139139615,
-   "expectedCostFY2028": 165055531,
-   "pointCostSteadyState": 139139615,
-   "expectedCostSteadyState": 165075990,
+   "pointCost": 139139615,
+   "expectedCost": 165075990,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -1744,10 +1609,9 @@
       "lt6": 0.0027,
       "b6to8": 0.0928,
       "b8to10": 0.4721,
-      "b10to13_33": 0.4283,
-      "gte13_33": 0.0042
+      "gte10": 0.4325
      },
-     "expectedFY2028": 161522590,
+     "expectedCost": 162406615,
      "flipProb": 0.5279
     },
     {
@@ -1757,10 +1621,9 @@
       "lt6": 0.0,
       "b6to8": 0.0321,
       "b8to10": 0.5628,
-      "b10to13_33": 0.4049,
-      "gte13_33": 0.0001
+      "gte10": 0.405
      },
-     "expectedFY2028": 165055531,
+     "expectedCost": 165075518,
      "flipProb": 0.4372
     },
     {
@@ -1770,10 +1633,9 @@
       "lt6": 0.0,
       "b6to8": 0.0044,
       "b8to10": 0.6286,
-      "b10to13_33": 0.367,
-      "gte13_33": 0.0
+      "gte10": 0.367
      },
-     "expectedFY2028": 164358874,
+     "expectedCost": 164362854,
      "flipProb": 0.3714
     },
     {
@@ -1783,10 +1645,9 @@
       "lt6": 0.0,
       "b6to8": 0.0001,
       "b8to10": 0.6845,
-      "b10to13_33": 0.3153,
-      "gte13_33": 0.0
+      "gte10": 0.3153
      },
-     "expectedFY2028": 161070778,
+     "expectedCost": 161060416,
      "flipProb": 0.3155
     }
    ],
@@ -1832,19 +1693,15 @@
     6.91
    ],
    "share": 0.0,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.7943,
     "b6to8": 0.2052,
     "b8to10": 0.0005,
-    "b10to13_33": 0.0,
-    "gte13_33": 0.0
+    "gte10": 0.0
    },
    "flipProb": 0.2057,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 5576081,
-   "pointCostSteadyState": 0,
-   "expectedCostSteadyState": 5576081,
+   "pointCost": 0,
+   "expectedCost": 5576081,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -1853,10 +1710,9 @@
       "lt6": 0.7194,
       "b6to8": 0.271,
       "b8to10": 0.0096,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 7852251,
+     "expectedCost": 7851436,
      "flipProb": 0.2806
     },
     {
@@ -1866,10 +1722,9 @@
       "lt6": 0.7943,
       "b6to8": 0.2052,
       "b8to10": 0.0005,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 5576081,
+     "expectedCost": 5573117,
      "flipProb": 0.2057
     },
     {
@@ -1879,10 +1734,9 @@
       "lt6": 0.8773,
       "b6to8": 0.1226,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 3317852,
+     "expectedCost": 3317102,
      "flipProb": 0.1227
     },
     {
@@ -1892,10 +1746,9 @@
       "lt6": 0.9498,
       "b6to8": 0.0502,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 1357487,
+     "expectedCost": 1361106,
      "flipProb": 0.0502
     }
    ],
@@ -1941,19 +1794,15 @@
     11.66
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0012,
     "b6to8": 0.1009,
     "b8to10": 0.5872,
-    "b10to13_33": 0.3104,
-    "gte13_33": 0.0003
+    "gte10": 0.3107
    },
    "flipProb": 0.4128,
-   "pointCostFY2028": 40010692,
-   "expectedCostFY2028": 44142615,
-   "pointCostSteadyState": 40010692,
-   "expectedCostSteadyState": 44160508,
+   "pointCost": 40010692,
+   "expectedCost": 44160508,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -1962,10 +1811,9 @@
       "lt6": 0.016,
       "b6to8": 0.1686,
       "b8to10": 0.4519,
-      "b10to13_33": 0.3559,
-      "gte13_33": 0.0076
+      "gte10": 0.3635
      },
-     "expectedFY2028": 42813275,
+     "expectedCost": 43268525,
      "flipProb": 0.5481
     },
     {
@@ -1975,10 +1823,9 @@
       "lt6": 0.0012,
       "b6to8": 0.1009,
       "b8to10": 0.5872,
-      "b10to13_33": 0.3104,
-      "gte13_33": 0.0003
+      "gte10": 0.3107
      },
-     "expectedFY2028": 44142615,
+     "expectedCost": 44160499,
      "flipProb": 0.4128
     },
     {
@@ -1988,10 +1835,9 @@
       "lt6": 0.0,
       "b6to8": 0.0363,
       "b8to10": 0.7213,
-      "b10to13_33": 0.2425,
-      "gte13_33": 0.0
+      "gte10": 0.2425
      },
-     "expectedFY2028": 44135763,
+     "expectedCost": 44136074,
      "flipProb": 0.2787
     },
     {
@@ -2001,10 +1847,9 @@
       "lt6": 0.0,
       "b6to8": 0.0055,
       "b8to10": 0.8328,
-      "b10to13_33": 0.1617,
-      "gte13_33": 0.0
+      "gte10": 0.1617
      },
-     "expectedFY2028": 43133766,
+     "expectedCost": 43133794,
      "flipProb": 0.1672
     }
    ],
@@ -2050,19 +1895,15 @@
     5.99
    ],
    "share": 0.0,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.9759,
     "b6to8": 0.0241,
     "b8to10": 0.0,
-    "b10to13_33": 0.0,
-    "gte13_33": 0.0
+    "gte10": 0.0
    },
    "flipProb": 0.0241,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 1534881,
-   "pointCostSteadyState": 0,
-   "expectedCostSteadyState": 1534881,
+   "pointCost": 0,
+   "expectedCost": 1534881,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -2071,10 +1912,9 @@
       "lt6": 0.9187,
       "b6to8": 0.0811,
       "b8to10": 0.0002,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 5180071,
+     "expectedCost": 5180104,
      "flipProb": 0.0813
     },
     {
@@ -2084,10 +1924,9 @@
       "lt6": 0.9759,
       "b6to8": 0.0241,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 1534881,
+     "expectedCost": 1531475,
      "flipProb": 0.0241
     },
     {
@@ -2097,10 +1936,9 @@
       "lt6": 0.9974,
       "b6to8": 0.0026,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 166109,
+     "expectedCost": 164577,
      "flipProb": 0.0026
     },
     {
@@ -2110,10 +1948,9 @@
       "lt6": 1.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 2489,
+     "expectedCost": 2469,
      "flipProb": 0.0
     }
    ],
@@ -2159,19 +1996,15 @@
     10.07
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.015,
     "b6to8": 0.4285,
     "b8to10": 0.5268,
-    "b10to13_33": 0.0297,
-    "gte13_33": 0.0
+    "gte10": 0.0297
    },
    "flipProb": 0.4732,
-   "pointCostFY2028": 184075448,
-   "expectedCostFY2028": 144598882,
-   "pointCostSteadyState": 184075448,
-   "expectedCostSteadyState": 144598901,
+   "pointCost": 184075448,
+   "expectedCost": 144598901,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -2180,10 +2013,9 @@
       "lt6": 0.0625,
       "b6to8": 0.3975,
       "b8to10": 0.4488,
-      "b10to13_33": 0.0911,
-      "gte13_33": 0.0001
+      "gte10": 0.0912
      },
-     "expectedFY2028": 144350032,
+     "expectedCost": 144377063,
      "flipProb": 0.5512
     },
     {
@@ -2193,10 +2025,9 @@
       "lt6": 0.015,
       "b6to8": 0.4285,
       "b8to10": 0.5268,
-      "b10to13_33": 0.0297,
-      "gte13_33": 0.0
+      "gte10": 0.0297
      },
-     "expectedFY2028": 144598882,
+     "expectedCost": 144599201,
      "flipProb": 0.4732
     },
     {
@@ -2206,10 +2037,9 @@
       "lt6": 0.0011,
       "b6to8": 0.4194,
       "b8to10": 0.5757,
-      "b10to13_33": 0.0038,
-      "gte13_33": 0.0
+      "gte10": 0.0038
      },
-     "expectedFY2028": 145631369,
+     "expectedCost": 145634578,
      "flipProb": 0.4243
     },
     {
@@ -2219,10 +2049,9 @@
       "lt6": 0.0,
       "b6to8": 0.3882,
       "b8to10": 0.6117,
-      "b10to13_33": 0.0001,
-      "gte13_33": 0.0
+      "gte10": 0.0001
      },
-     "expectedFY2028": 148348952,
+     "expectedCost": 148351842,
      "flipProb": 0.3883
     }
    ],
@@ -2268,19 +2097,15 @@
     13.27
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0001,
     "b6to8": 0.0126,
     "b8to10": 0.2469,
-    "b10to13_33": 0.7182,
-    "gte13_33": 0.0223
+    "gte10": 0.7405
    },
-   "flipProb": 0.2818,
-   "pointCostFY2028": 52243323,
-   "expectedCostFY2028": 46340209,
-   "pointCostSteadyState": 52243323,
-   "expectedCostSteadyState": 47503369,
+   "flipProb": 0.2595,
+   "pointCost": 52243323,
+   "expectedCost": 47503369,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -2289,11 +2114,10 @@
       "lt6": 0.0034,
       "b6to8": 0.0534,
       "b8to10": 0.2674,
-      "b10to13_33": 0.5981,
-      "gte13_33": 0.0777
+      "gte10": 0.6758
      },
-     "expectedFY2028": 41489474,
-     "flipProb": 0.4019
+     "expectedCost": 45550116,
+     "flipProb": 0.3242
     },
     {
      "k": 1.0,
@@ -2302,11 +2126,10 @@
       "lt6": 0.0001,
       "b6to8": 0.0126,
       "b8to10": 0.2469,
-      "b10to13_33": 0.7182,
-      "gte13_33": 0.0223
+      "gte10": 0.7405
      },
-     "expectedFY2028": 46340209,
-     "flipProb": 0.2818
+     "expectedCost": 47503228,
+     "flipProb": 0.2595
     },
     {
      "k": 2.0,
@@ -2315,11 +2138,10 @@
       "lt6": 0.0,
       "b6to8": 0.0008,
       "b8to10": 0.1801,
-      "b10to13_33": 0.8169,
-      "gte13_33": 0.0022
+      "gte10": 0.8191
      },
-     "expectedFY2028": 48962668,
-     "flipProb": 0.1831
+     "expectedCost": 49080535,
+     "flipProb": 0.1809
     },
     {
      "k": 4.0,
@@ -2328,10 +2150,9 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0985,
-      "b10to13_33": 0.9014,
-      "gte13_33": 0.0
+      "gte10": 0.9014
      },
-     "expectedFY2028": 50525495,
+     "expectedCost": 50526915,
      "flipProb": 0.0986
     }
    ],
@@ -2377,19 +2198,15 @@
     16.05
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0004,
     "b8to10": 0.0207,
-    "b10to13_33": 0.5452,
-    "gte13_33": 0.4337
+    "gte10": 0.9789
    },
-   "flipProb": 0.4548,
-   "pointCostFY2028": 221156273,
-   "expectedCostFY2028": 123658503,
-   "pointCostSteadyState": 221156273,
-   "expectedCostSteadyState": 219567902,
+   "flipProb": 0.0211,
+   "pointCost": 221156273,
+   "expectedCost": 219567902,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -2398,11 +2215,10 @@
       "lt6": 0.0005,
       "b6to8": 0.0085,
       "b8to10": 0.0666,
-      "b10to13_33": 0.4715,
-      "gte13_33": 0.453
+      "gte10": 0.9245
      },
-     "expectedFY2028": 114714282,
-     "flipProb": 0.5285
+     "expectedCost": 214895115,
+     "flipProb": 0.0755
     },
     {
      "k": 1.0,
@@ -2411,11 +2227,10 @@
       "lt6": 0.0,
       "b6to8": 0.0004,
       "b8to10": 0.0207,
-      "b10to13_33": 0.5452,
-      "gte13_33": 0.4337
+      "gte10": 0.9789
      },
-     "expectedFY2028": 123658503,
-     "flipProb": 0.4548
+     "expectedCost": 219566209,
+     "flipProb": 0.0211
     },
     {
      "k": 2.0,
@@ -2424,11 +2239,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.002,
-      "b10to13_33": 0.5913,
-      "gte13_33": 0.4066
+      "gte10": 0.9979
      },
-     "expectedFY2028": 131076700,
-     "flipProb": 0.4087
+     "expectedCost": 221006389,
+     "flipProb": 0.0021
     },
     {
      "k": 4.0,
@@ -2437,11 +2251,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.6308,
-      "gte13_33": 0.3692
+      "gte10": 1.0
      },
-     "expectedFY2028": 139511143,
-     "flipProb": 0.3692
+     "expectedCost": 221154490,
+     "flipProb": 0.0
     }
    ],
    "yoy": {
@@ -2486,19 +2299,15 @@
     15.0
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0002,
     "b8to10": 0.0257,
-    "b10to13_33": 0.719,
-    "gte13_33": 0.2551
+    "gte10": 0.9741
    },
-   "flipProb": 0.281,
-   "pointCostFY2028": 392481114,
-   "expectedCostFY2028": 288931134,
-   "pointCostSteadyState": 392481114,
-   "expectedCostSteadyState": 389058384,
+   "flipProb": 0.0259,
+   "pointCost": 392481114,
+   "expectedCost": 389058384,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -2507,11 +2316,10 @@
       "lt6": 0.0002,
       "b6to8": 0.0064,
       "b8to10": 0.078,
-      "b10to13_33": 0.5947,
-      "gte13_33": 0.3207
+      "gte10": 0.9154
      },
-     "expectedFY2028": 254642902,
-     "flipProb": 0.4053
+     "expectedCost": 380532945,
+     "flipProb": 0.0846
     },
     {
      "k": 1.0,
@@ -2520,11 +2328,10 @@
       "lt6": 0.0,
       "b6to8": 0.0002,
       "b8to10": 0.0257,
-      "b10to13_33": 0.719,
-      "gte13_33": 0.2551
+      "gte10": 0.9741
      },
-     "expectedFY2028": 288931134,
-     "flipProb": 0.281
+     "expectedCost": 389054938,
+     "flipProb": 0.0259
     },
     {
      "k": 2.0,
@@ -2533,11 +2340,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.003,
-      "b10to13_33": 0.8212,
-      "gte13_33": 0.1759
+      "gte10": 0.9971
      },
-     "expectedFY2028": 323066823,
-     "flipProb": 0.1788
+     "expectedCost": 392089260,
+     "flipProb": 0.0029
     },
     {
      "k": 4.0,
@@ -2546,11 +2352,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0001,
-      "b10to13_33": 0.906,
-      "gte13_33": 0.0939
+      "gte10": 0.9999
      },
-     "expectedFY2028": 355610869,
-     "flipProb": 0.094
+     "expectedCost": 392474574,
+     "flipProb": 0.0001
     }
    ],
    "yoy": {
@@ -2595,19 +2400,15 @@
     12.15
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0004,
     "b6to8": 0.0499,
     "b8to10": 0.4878,
-    "b10to13_33": 0.4605,
-    "gte13_33": 0.0014
+    "gte10": 0.4619
    },
    "flipProb": 0.5122,
-   "pointCostFY2028": 312529220,
-   "expectedCostFY2028": 376148927,
-   "pointCostSteadyState": 312529220,
-   "expectedCostSteadyState": 376798988,
+   "pointCost": 312529220,
+   "expectedCost": 376798988,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -2616,10 +2417,9 @@
       "lt6": 0.0084,
       "b6to8": 0.1144,
       "b8to10": 0.4042,
-      "b10to13_33": 0.4559,
-      "gte13_33": 0.0172
+      "gte10": 0.4731
      },
-     "expectedFY2028": 357888534,
+     "expectedCost": 365939423,
      "flipProb": 0.5958
     },
     {
@@ -2629,10 +2429,9 @@
       "lt6": 0.0004,
       "b6to8": 0.0499,
       "b8to10": 0.4878,
-      "b10to13_33": 0.4605,
-      "gte13_33": 0.0014
+      "gte10": 0.4619
      },
-     "expectedFY2028": 376148927,
+     "expectedCost": 376797537,
      "flipProb": 0.5122
     },
     {
@@ -2642,10 +2441,9 @@
       "lt6": 0.0,
       "b6to8": 0.0101,
       "b8to10": 0.5437,
-      "b10to13_33": 0.4462,
-      "gte13_33": 0.0
+      "gte10": 0.4462
      },
-     "expectedFY2028": 380676008,
+     "expectedCost": 380681154,
      "flipProb": 0.4563
     },
     {
@@ -2655,10 +2453,9 @@
       "lt6": 0.0,
       "b6to8": 0.0005,
       "b8to10": 0.5753,
-      "b10to13_33": 0.4242,
-      "gte13_33": 0.0
+      "gte10": 0.4242
      },
-     "expectedFY2028": 378737356,
+     "expectedCost": 378728721,
      "flipProb": 0.4247
     }
    ],
@@ -2704,19 +2501,15 @@
     15.76
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0024,
     "b8to10": 0.0535,
-    "b10to13_33": 0.6229,
-    "gte13_33": 0.3212
+    "gte10": 0.9441
    },
-   "flipProb": 0.3771,
-   "pointCostFY2028": 129791863,
-   "expectedCostFY2028": 85580967,
-   "pointCostSteadyState": 129791863,
-   "expectedCostSteadyState": 127270067,
+   "flipProb": 0.0559,
+   "pointCost": 129791863,
+   "expectedCost": 127270067,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -2725,11 +2518,10 @@
       "lt6": 0.0021,
       "b6to8": 0.0209,
       "b8to10": 0.1074,
-      "b10to13_33": 0.4983,
-      "gte13_33": 0.3713
+      "gte10": 0.8696
      },
-     "expectedFY2028": 74872577,
-     "flipProb": 0.5017
+     "expectedCost": 123070120,
+     "flipProb": 0.1304
     },
     {
      "k": 1.0,
@@ -2738,11 +2530,10 @@
       "lt6": 0.0,
       "b6to8": 0.0024,
       "b8to10": 0.0535,
-      "b10to13_33": 0.6229,
-      "gte13_33": 0.3212
+      "gte10": 0.9441
      },
-     "expectedFY2028": 85580967,
-     "flipProb": 0.3771
+     "expectedCost": 127271942,
+     "flipProb": 0.0559
     },
     {
      "k": 2.0,
@@ -2751,11 +2542,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0122,
-      "b10to13_33": 0.7321,
-      "gte13_33": 0.2557
+      "gte10": 0.9878
      },
-     "expectedFY2028": 96073513,
-     "flipProb": 0.2679
+     "expectedCost": 129260674,
+     "flipProb": 0.0122
     },
     {
      "k": 4.0,
@@ -2764,11 +2554,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0007,
-      "b10to13_33": 0.8227,
-      "gte13_33": 0.1765
+      "gte10": 0.9992
      },
-     "expectedFY2028": 106848695,
-     "flipProb": 0.1773
+     "expectedCost": 129760142,
+     "flipProb": 0.0008
     }
    ],
    "yoy": {
@@ -2813,19 +2602,15 @@
     11.31
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0001,
     "b6to8": 0.0502,
     "b8to10": 0.6527,
-    "b10to13_33": 0.297,
-    "gte13_33": 0.0
+    "gte10": 0.297
    },
    "flipProb": 0.3473,
-   "pointCostFY2028": 78695214,
-   "expectedCostFY2028": 88400740,
-   "pointCostSteadyState": 78695214,
-   "expectedCostSteadyState": 88402632,
+   "pointCost": 78695214,
+   "expectedCost": 88402632,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -2834,10 +2619,9 @@
       "lt6": 0.0035,
       "b6to8": 0.1193,
       "b8to10": 0.5241,
-      "b10to13_33": 0.3515,
-      "gte13_33": 0.0016
+      "gte10": 0.3531
      },
-     "expectedFY2028": 87429997,
+     "expectedCost": 87624639,
      "flipProb": 0.4759
     },
     {
@@ -2847,10 +2631,9 @@
       "lt6": 0.0001,
       "b6to8": 0.0502,
       "b8to10": 0.6527,
-      "b10to13_33": 0.297,
-      "gte13_33": 0.0
+      "gte10": 0.297
      },
-     "expectedFY2028": 88400740,
+     "expectedCost": 88402372,
      "flipProb": 0.3473
     },
     {
@@ -2860,10 +2643,9 @@
       "lt6": 0.0,
       "b6to8": 0.0101,
       "b8to10": 0.7644,
-      "b10to13_33": 0.2255,
-      "gte13_33": 0.0
+      "gte10": 0.2255
      },
-     "expectedFY2028": 87171534,
+     "expectedCost": 87170030,
      "flipProb": 0.2356
     },
     {
@@ -2873,10 +2655,9 @@
       "lt6": 0.0,
       "b6to8": 0.0005,
       "b8to10": 0.8562,
-      "b10to13_33": 0.1432,
-      "gte13_33": 0.0
+      "gte10": 0.1432
      },
-     "expectedFY2028": 84311488,
+     "expectedCost": 84316985,
      "flipProb": 0.1438
     }
    ],
@@ -2922,19 +2703,15 @@
     11.02
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0131,
     "b6to8": 0.2754,
     "b8to10": 0.5774,
-    "b10to13_33": 0.1341,
-    "gte13_33": 0.0001
+    "gte10": 0.1342
    },
    "flipProb": 0.4226,
-   "pointCostFY2028": 156434902,
-   "expectedCostFY2028": 143319827,
-   "pointCostSteadyState": 156434902,
-   "expectedCostSteadyState": 143331992,
+   "pointCost": 156434902,
+   "expectedCost": 143331992,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -2943,10 +2720,9 @@
       "lt6": 0.058,
       "b6to8": 0.2886,
       "b8to10": 0.4365,
-      "b10to13_33": 0.2138,
-      "gte13_33": 0.003
+      "gte10": 0.2168
      },
-     "expectedFY2028": 141033737,
+     "expectedCost": 141743738,
      "flipProb": 0.5635
     },
     {
@@ -2956,10 +2732,9 @@
       "lt6": 0.0131,
       "b6to8": 0.2754,
       "b8to10": 0.5774,
-      "b10to13_33": 0.1341,
-      "gte13_33": 0.0001
+      "gte10": 0.1342
      },
-     "expectedFY2028": 143319827,
+     "expectedCost": 143332556,
      "flipProb": 0.4226
     },
     {
@@ -2969,10 +2744,9 @@
       "lt6": 0.0008,
       "b6to8": 0.2143,
       "b8to10": 0.7262,
-      "b10to13_33": 0.0587,
-      "gte13_33": 0.0
+      "gte10": 0.0587
      },
-     "expectedFY2028": 144134425,
+     "expectedCost": 144136862,
      "flipProb": 0.2738
     },
     {
@@ -2982,10 +2756,9 @@
       "lt6": 0.0,
       "b6to8": 0.1323,
       "b8to10": 0.8543,
-      "b10to13_33": 0.0134,
-      "gte13_33": 0.0
+      "gte10": 0.0134
      },
-     "expectedFY2028": 147132460,
+     "expectedCost": 147125376,
      "flipProb": 0.1457
     }
    ],
@@ -3031,19 +2804,15 @@
     11.53
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0178,
     "b6to8": 0.246,
     "b8to10": 0.535,
-    "b10to13_33": 0.2007,
-    "gte13_33": 0.0005
+    "gte10": 0.2012
    },
    "flipProb": 0.465,
-   "pointCostFY2028": 16443295,
-   "expectedCostFY2028": 15769532,
-   "pointCostSteadyState": 16443295,
-   "expectedCostSteadyState": 15782063,
+   "pointCost": 16443295,
+   "expectedCost": 15782063,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -3052,10 +2821,9 @@
       "lt6": 0.0687,
       "b6to8": 0.2588,
       "b8to10": 0.3956,
-      "b10to13_33": 0.2668,
-      "gte13_33": 0.0101
+      "gte10": 0.2769
      },
-     "expectedFY2028": 15213474,
+     "expectedCost": 15462088,
      "flipProb": 0.6044
     },
     {
@@ -3065,10 +2833,9 @@
       "lt6": 0.0178,
       "b6to8": 0.246,
       "b8to10": 0.535,
-      "b10to13_33": 0.2007,
-      "gte13_33": 0.0005
+      "gte10": 0.2012
      },
-     "expectedFY2028": 15769532,
+     "expectedCost": 15782186,
      "flipProb": 0.465
     },
     {
@@ -3078,10 +2845,9 @@
       "lt6": 0.0015,
       "b6to8": 0.1843,
       "b8to10": 0.696,
-      "b10to13_33": 0.1181,
-      "gte13_33": 0.0
+      "gte10": 0.1181
      },
-     "expectedFY2028": 15874704,
+     "expectedCost": 15874679,
      "flipProb": 0.304
     },
     {
@@ -3091,10 +2857,9 @@
       "lt6": 0.0,
       "b6to8": 0.1032,
       "b8to10": 0.8498,
-      "b10to13_33": 0.047,
-      "gte13_33": 0.0
+      "gte10": 0.047
      },
-     "expectedFY2028": 15980915,
+     "expectedCost": 15980657,
      "flipProb": 0.1502
     }
    ],
@@ -3140,19 +2905,15 @@
     8.23
    ],
    "share": 0.0,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.5336,
     "b6to8": 0.428,
     "b8to10": 0.0382,
-    "b10to13_33": 0.0003,
-    "gte13_33": 0.0
+    "gte10": 0.0003
    },
    "flipProb": 0.4664,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 8291672,
-   "pointCostSteadyState": 0,
-   "expectedCostSteadyState": 8291672,
+   "pointCost": 0,
+   "expectedCost": 8291672,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -3161,10 +2922,9 @@
       "lt6": 0.5236,
       "b6to8": 0.3708,
       "b8to10": 0.0983,
-      "b10to13_33": 0.0073,
-      "gte13_33": 0.0
+      "gte10": 0.0073
      },
-     "expectedFY2028": 9670846,
+     "expectedCost": 9670193,
      "flipProb": 0.4764
     },
     {
@@ -3174,10 +2934,9 @@
       "lt6": 0.5336,
       "b6to8": 0.428,
       "b8to10": 0.0382,
-      "b10to13_33": 0.0003,
-      "gte13_33": 0.0
+      "gte10": 0.0003
      },
-     "expectedFY2028": 8291672,
+     "expectedCost": 8290538,
      "flipProb": 0.4664
     },
     {
@@ -3187,10 +2946,9 @@
       "lt6": 0.5474,
       "b6to8": 0.4464,
       "b8to10": 0.0062,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 7529846,
+     "expectedCost": 7530469,
      "flipProb": 0.4526
     },
     {
@@ -3200,10 +2958,9 @@
       "lt6": 0.5669,
       "b6to8": 0.4329,
       "b8to10": 0.0002,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 7111892,
+     "expectedCost": 7112421,
      "flipProb": 0.4331
     }
    ],
@@ -3249,19 +3006,15 @@
     7.71
    ],
    "share": 0.05,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.3862,
     "b6to8": 0.6042,
     "b8to10": 0.0096,
-    "b10to13_33": 0.0,
-    "gte13_33": 0.0
+    "gte10": 0.0
    },
    "flipProb": 0.3958,
-   "pointCostFY2028": 50765545,
-   "expectedCostFY2028": 31649295,
-   "pointCostSteadyState": 50765545,
-   "expectedCostSteadyState": 31649295,
+   "pointCost": 50765545,
+   "expectedCost": 31649295,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -3270,10 +3023,9 @@
       "lt6": 0.419,
       "b6to8": 0.5321,
       "b8to10": 0.0488,
-      "b10to13_33": 0.0002,
-      "gte13_33": 0.0
+      "gte10": 0.0002
      },
-     "expectedFY2028": 31993870,
+     "expectedCost": 31995528,
      "flipProb": 0.4679
     },
     {
@@ -3283,10 +3035,9 @@
       "lt6": 0.3862,
       "b6to8": 0.6042,
       "b8to10": 0.0096,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 31649295,
+     "expectedCost": 31647868,
      "flipProb": 0.3958
     },
     {
@@ -3296,10 +3047,9 @@
       "lt6": 0.3412,
       "b6to8": 0.6583,
       "b8to10": 0.0005,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 33465781,
+     "expectedCost": 33463146,
      "flipProb": 0.3417
     },
     {
@@ -3309,10 +3059,9 @@
       "lt6": 0.2815,
       "b6to8": 0.7185,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 36477162,
+     "expectedCost": 36484642,
      "flipProb": 0.2815
     }
    ],
@@ -3358,19 +3107,15 @@
     11.04
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0055,
     "b6to8": 0.2184,
     "b8to10": 0.6239,
-    "b10to13_33": 0.1522,
-    "gte13_33": 0.0
+    "gte10": 0.1522
    },
    "flipProb": 0.3761,
-   "pointCostFY2028": 15333894,
-   "expectedCostFY2028": 14741677,
-   "pointCostSteadyState": 15333894,
-   "expectedCostSteadyState": 14742393,
+   "pointCost": 15333894,
+   "expectedCost": 14742393,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -3379,10 +3124,9 @@
       "lt6": 0.0359,
       "b6to8": 0.2598,
       "b8to10": 0.4704,
-      "b10to13_33": 0.2315,
-      "gte13_33": 0.0023
+      "gte10": 0.2338
      },
-     "expectedFY2028": 14530706,
+     "expectedCost": 14584267,
      "flipProb": 0.5296
     },
     {
@@ -3392,10 +3136,9 @@
       "lt6": 0.0055,
       "b6to8": 0.2184,
       "b8to10": 0.6239,
-      "b10to13_33": 0.1522,
-      "gte13_33": 0.0
+      "gte10": 0.1522
      },
-     "expectedFY2028": 14741677,
+     "expectedCost": 14742340,
      "flipProb": 0.3761
     },
     {
@@ -3405,10 +3148,9 @@
       "lt6": 0.0002,
       "b6to8": 0.1413,
       "b8to10": 0.7853,
-      "b10to13_33": 0.0732,
-      "gte13_33": 0.0
+      "gte10": 0.0732
      },
-     "expectedFY2028": 14808845,
+     "expectedCost": 14808743,
      "flipProb": 0.2147
     },
     {
@@ -3418,10 +3160,9 @@
       "lt6": 0.0,
       "b6to8": 0.0645,
       "b8to10": 0.9155,
-      "b10to13_33": 0.02,
-      "gte13_33": 0.0
+      "gte10": 0.02
      },
-     "expectedFY2028": 14992779,
+     "expectedCost": 14992587,
      "flipProb": 0.0845
     }
    ],
@@ -3467,19 +3208,15 @@
     8.82
    ],
    "share": 0.05,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.1952,
     "b6to8": 0.6773,
     "b8to10": 0.1266,
-    "b10to13_33": 0.0009,
-    "gte13_33": 0.0
+    "gte10": 0.0009
    },
    "flipProb": 0.3227,
-   "pointCostFY2028": 96578373,
-   "expectedCostFY2028": 90117902,
-   "pointCostSteadyState": 96578373,
-   "expectedCostSteadyState": 90117902,
+   "pointCost": 96578373,
+   "expectedCost": 90117902,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -3488,10 +3225,9 @@
       "lt6": 0.2718,
       "b6to8": 0.5178,
       "b8to10": 0.1971,
-      "b10to13_33": 0.0133,
-      "gte13_33": 0.0
+      "gte10": 0.0133
      },
-     "expectedFY2028": 91930211,
+     "expectedCost": 91929947,
      "flipProb": 0.4822
     },
     {
@@ -3501,10 +3237,9 @@
       "lt6": 0.1952,
       "b6to8": 0.6773,
       "b8to10": 0.1266,
-      "b10to13_33": 0.0009,
-      "gte13_33": 0.0
+      "gte10": 0.0009
      },
-     "expectedFY2028": 90117902,
+     "expectedCost": 90117566,
      "flipProb": 0.3227
     },
     {
@@ -3514,10 +3249,9 @@
       "lt6": 0.1123,
       "b6to8": 0.834,
       "b8to10": 0.0537,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 90922499,
+     "expectedCost": 90923006,
      "flipProb": 0.166
     },
     {
@@ -3527,10 +3261,9 @@
       "lt6": 0.0429,
       "b6to8": 0.9457,
       "b8to10": 0.0114,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 93532994,
+     "expectedCost": 93527495,
      "flipProb": 0.0543
     }
    ],
@@ -3576,19 +3309,15 @@
     19.82
    ],
    "share": 0.15,
-   "delayedFY2028": true,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0,
     "b8to10": 0.0,
-    "b10to13_33": 0.0117,
-    "gte13_33": 0.9883
+    "gte10": 1.0
    },
-   "flipProb": 0.0117,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 1746023,
-   "pointCostSteadyState": 149435330,
-   "expectedCostSteadyState": 149435107,
+   "flipProb": 0.0,
+   "pointCost": 149435330,
+   "expectedCost": 149435107,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -3597,11 +3326,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0008,
-      "b10to13_33": 0.0536,
-      "gte13_33": 0.9456
+      "gte10": 0.9992
      },
-     "expectedFY2028": 8092289,
-     "flipProb": 0.0544
+     "expectedCost": 149391980,
+     "flipProb": 0.0008
     },
     {
      "k": 1.0,
@@ -3610,11 +3338,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0117,
-      "gte13_33": 0.9883
+      "gte10": 1.0
      },
-     "expectedFY2028": 1746023,
-     "flipProb": 0.0117
+     "expectedCost": 149435108,
+     "flipProb": 0.0
     },
     {
      "k": 2.0,
@@ -3623,11 +3350,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0007,
-      "gte13_33": 0.9993
+      "gte10": 1.0
      },
-     "expectedFY2028": 100404,
-     "flipProb": 0.0007
+     "expectedCost": 149435330,
+     "flipProb": 0.0
     },
     {
      "k": 4.0,
@@ -3636,10 +3362,9 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 1.0
+      "gte10": 1.0
      },
-     "expectedFY2028": 431,
+     "expectedCost": 149435330,
      "flipProb": 0.0
     }
    ],
@@ -3685,19 +3410,15 @@
     16.13
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0003,
     "b8to10": 0.017,
-    "b10to13_33": 0.5234,
-    "gte13_33": 0.4594
+    "gte10": 0.9828
    },
-   "flipProb": 0.4766,
-   "pointCostFY2028": 1153046235,
-   "expectedCostFY2028": 616606391,
-   "pointCostSteadyState": 1153046235,
-   "expectedCostSteadyState": 1146310872,
+   "flipProb": 0.0172,
+   "pointCost": 1153046235,
+   "expectedCost": 1146310872,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -3706,11 +3427,10 @@
       "lt6": 0.0004,
       "b6to8": 0.0071,
       "b8to10": 0.06,
-      "b10to13_33": 0.4613,
-      "gte13_33": 0.4713
+      "gte10": 0.9326
      },
-     "expectedFY2028": 580739684,
-     "flipProb": 0.5387
+     "expectedCost": 1124121784,
+     "flipProb": 0.0674
     },
     {
      "k": 1.0,
@@ -3719,11 +3439,10 @@
       "lt6": 0.0,
       "b6to8": 0.0003,
       "b8to10": 0.017,
-      "b10to13_33": 0.5234,
-      "gte13_33": 0.4594
+      "gte10": 0.9828
      },
-     "expectedFY2028": 616606391,
-     "flipProb": 0.4766
+     "expectedCost": 1146308784,
+     "flipProb": 0.0172
     },
     {
      "k": 2.0,
@@ -3732,11 +3451,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0014,
-      "b10to13_33": 0.5559,
-      "gte13_33": 0.4427
+      "gte10": 0.9986
      },
-     "expectedFY2028": 642084539,
-     "flipProb": 0.4441
+     "expectedCost": 1152512586,
+     "flipProb": 0.0014
     },
     {
      "k": 4.0,
@@ -3745,11 +3463,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.5808,
-      "gte13_33": 0.4192
+      "gte10": 1.0
      },
-     "expectedFY2028": 669672133,
-     "flipProb": 0.4192
+     "expectedCost": 1153041719,
+     "flipProb": 0.0
     }
    ],
    "yoy": {
@@ -3794,19 +3511,15 @@
     8.8
    ],
    "share": 0.05,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.032,
     "b6to8": 0.7764,
     "b8to10": 0.1915,
-    "b10to13_33": 0.0002,
-    "gte13_33": 0.0
+    "gte10": 0.0002
    },
    "flipProb": 0.2236,
-   "pointCostFY2028": 153466786,
-   "expectedCostFY2028": 177998925,
-   "pointCostSteadyState": 153466786,
-   "expectedCostSteadyState": 177998925,
+   "pointCost": 153466786,
+   "expectedCost": 177998925,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -3815,10 +3528,9 @@
       "lt6": 0.0951,
       "b6to8": 0.6361,
       "b8to10": 0.2633,
-      "b10to13_33": 0.0055,
-      "gte13_33": 0.0
+      "gte10": 0.0055
      },
-     "expectedFY2028": 180966759,
+     "expectedCost": 180965998,
      "flipProb": 0.3639
     },
     {
@@ -3828,10 +3540,9 @@
       "lt6": 0.032,
       "b6to8": 0.7764,
       "b8to10": 0.1915,
-      "b10to13_33": 0.0002,
-      "gte13_33": 0.0
+      "gte10": 0.0002
      },
-     "expectedFY2028": 177998925,
+     "expectedCost": 177995691,
      "flipProb": 0.2236
     },
     {
@@ -3841,10 +3552,9 @@
       "lt6": 0.0044,
       "b6to8": 0.8868,
       "b8to10": 0.1088,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 169491108,
+     "expectedCost": 169484238,
      "flipProb": 0.1132
     },
     {
@@ -3854,10 +3564,9 @@
       "lt6": 0.0001,
       "b6to8": 0.9593,
       "b8to10": 0.0406,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 159684516,
+     "expectedCost": 159679974,
      "flipProb": 0.0407
     }
    ],
@@ -3903,19 +3612,15 @@
     13.32
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.013,
     "b6to8": 0.1268,
     "b8to10": 0.3853,
-    "b10to13_33": 0.4505,
-    "gte13_33": 0.0244
+    "gte10": 0.4749
    },
    "flipProb": 0.6147,
-   "pointCostFY2028": 12915296,
-   "expectedCostFY2028": 14521821,
-   "pointCostSteadyState": 12915296,
-   "expectedCostSteadyState": 14995139,
+   "pointCost": 12915296,
+   "expectedCost": 14995139,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -3924,10 +3629,9 @@
       "lt6": 0.0578,
       "b6to8": 0.1645,
       "b8to10": 0.2955,
-      "b10to13_33": 0.4004,
-      "gte13_33": 0.0818
+      "gte10": 0.4822
      },
-     "expectedFY2028": 12635911,
+     "expectedCost": 14221484,
      "flipProb": 0.7045
     },
     {
@@ -3937,10 +3641,9 @@
       "lt6": 0.013,
       "b6to8": 0.1268,
       "b8to10": 0.3853,
-      "b10to13_33": 0.4505,
-      "gte13_33": 0.0244
+      "gte10": 0.4749
      },
-     "expectedFY2028": 14521821,
+     "expectedCost": 14995228,
      "flipProb": 0.6147
     },
     {
@@ -3950,10 +3653,9 @@
       "lt6": 0.0008,
       "b6to8": 0.0623,
       "b8to10": 0.4723,
-      "b10to13_33": 0.4619,
-      "gte13_33": 0.0027
+      "gte10": 0.4646
      },
-     "expectedFY2028": 15450431,
+     "expectedCost": 15502239,
      "flipProb": 0.5277
     },
     {
@@ -3963,10 +3665,9 @@
       "lt6": 0.0,
       "b6to8": 0.0153,
       "b8to10": 0.5348,
-      "b10to13_33": 0.4499,
-      "gte13_33": 0.0
+      "gte10": 0.4499
      },
-     "expectedFY2028": 15721162,
+     "expectedCost": 15721963,
      "flipProb": 0.4652
     }
    ],
@@ -4012,19 +3713,15 @@
     8.56
    ],
    "share": 0.05,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.2044,
     "b6to8": 0.7067,
     "b8to10": 0.0887,
-    "b10to13_33": 0.0002,
-    "gte13_33": 0.0
+    "gte10": 0.0002
    },
    "flipProb": 0.2933,
-   "pointCostFY2028": 160601162,
-   "expectedCostFY2028": 142082442,
-   "pointCostSteadyState": 160601162,
-   "expectedCostSteadyState": 142082442,
+   "pointCost": 160601162,
+   "expectedCost": 142082442,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -4033,10 +3730,9 @@
       "lt6": 0.2796,
       "b6to8": 0.5501,
       "b8to10": 0.1639,
-      "b10to13_33": 0.0064,
-      "gte13_33": 0.0
+      "gte10": 0.0064
      },
-     "expectedFY2028": 144077668,
+     "expectedCost": 144074067,
      "flipProb": 0.4499
     },
     {
@@ -4046,10 +3742,9 @@
       "lt6": 0.2044,
       "b6to8": 0.7067,
       "b8to10": 0.0887,
-      "b10to13_33": 0.0002,
-      "gte13_33": 0.0
+      "gte10": 0.0002
      },
-     "expectedFY2028": 142082442,
+     "expectedCost": 142082907,
      "flipProb": 0.2933
     },
     {
@@ -4059,10 +3754,9 @@
       "lt6": 0.1214,
       "b6to8": 0.8503,
       "b8to10": 0.0283,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 145656508,
+     "expectedCost": 145647332,
      "flipProb": 0.1497
     },
     {
@@ -4072,10 +3766,9 @@
       "lt6": 0.0493,
       "b6to8": 0.9472,
       "b8to10": 0.0035,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 153251284,
+     "expectedCost": 153255746,
      "flipProb": 0.0528
     }
    ],
@@ -4121,19 +3814,15 @@
     13.16
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0025,
     "b8to10": 0.166,
-    "b10to13_33": 0.8144,
-    "gte13_33": 0.0171
+    "gte10": 0.8315
    },
-   "flipProb": 0.1856,
-   "pointCostFY2028": 235552020,
-   "expectedCostFY2028": 218094305,
-   "pointCostSteadyState": 235552020,
-   "expectedCostSteadyState": 222126350,
+   "flipProb": 0.1685,
+   "pointCost": 235552020,
+   "expectedCost": 222126350,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -4142,11 +3831,10 @@
       "lt6": 0.0005,
       "b6to8": 0.0231,
       "b8to10": 0.225,
-      "b10to13_33": 0.6842,
-      "gte13_33": 0.0672
+      "gte10": 0.7514
      },
-     "expectedFY2028": 198318113,
-     "flipProb": 0.3158
+     "expectedCost": 214138249,
+     "flipProb": 0.2486
     },
     {
      "k": 1.0,
@@ -4155,11 +3843,10 @@
       "lt6": 0.0,
       "b6to8": 0.0025,
       "b8to10": 0.166,
-      "b10to13_33": 0.8144,
-      "gte13_33": 0.0171
+      "gte10": 0.8315
      },
-     "expectedFY2028": 218094305,
-     "flipProb": 0.1856
+     "expectedCost": 222129086,
+     "flipProb": 0.1685
     },
     {
      "k": 2.0,
@@ -4168,11 +3855,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0872,
-      "b10to13_33": 0.9114,
-      "gte13_33": 0.0014
+      "gte10": 0.9128
      },
-     "expectedFY2028": 228374556,
-     "flipProb": 0.0886
+     "expectedCost": 228696261,
+     "flipProb": 0.0872
     },
     {
      "k": 4.0,
@@ -4181,10 +3867,9 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0274,
-      "b10to13_33": 0.9726,
-      "gte13_33": 0.0
+      "gte10": 0.9726
      },
-     "expectedFY2028": 233397344,
+     "expectedCost": 233392508,
      "flipProb": 0.0274
     }
    ],
@@ -4230,19 +3915,15 @@
     17.12
    ],
    "share": 0.15,
-   "delayedFY2028": true,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0,
     "b8to10": 0.0032,
-    "b10to13_33": 0.2948,
-    "gte13_33": 0.702
+    "gte10": 0.9968
    },
-   "flipProb": 0.298,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 75033866,
-   "pointCostSteadyState": 252686265,
-   "expectedCostSteadyState": 252409279,
+   "flipProb": 0.0032,
+   "pointCost": 252686265,
+   "expectedCost": 252409279,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -4251,11 +3932,10 @@
       "lt6": 0.0001,
       "b6to8": 0.0021,
       "b8to10": 0.025,
-      "b10to13_33": 0.3267,
-      "gte13_33": 0.6461
+      "gte10": 0.9728
      },
-     "expectedFY2028": 86946526,
-     "flipProb": 0.3539
+     "expectedCost": 250207218,
+     "flipProb": 0.0272
     },
     {
      "k": 1.0,
@@ -4264,11 +3944,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0032,
-      "b10to13_33": 0.2948,
-      "gte13_33": 0.702
+      "gte10": 0.9968
      },
-     "expectedFY2028": 75033866,
-     "flipProb": 0.298
+     "expectedCost": 252409110,
+     "flipProb": 0.0032
     },
     {
      "k": 2.0,
@@ -4277,11 +3956,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0001,
-      "b10to13_33": 0.2267,
-      "gte13_33": 0.7733
+      "gte10": 1.0
      },
-     "expectedFY2028": 57291446,
-     "flipProb": 0.2267
+     "expectedCost": 252681241,
+     "flipProb": 0.0
     },
     {
      "k": 4.0,
@@ -4290,11 +3968,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.1446,
-      "gte13_33": 0.8554
+      "gte10": 1.0
      },
-     "expectedFY2028": 36526449,
-     "flipProb": 0.1446
+     "expectedCost": 252686263,
+     "flipProb": 0.0
     }
    ],
    "yoy": {
@@ -4339,19 +4016,15 @@
     11.31
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0014,
     "b6to8": 0.128,
     "b8to10": 0.6402,
-    "b10to13_33": 0.2304,
-    "gte13_33": 0.0001
+    "gte10": 0.2305
    },
    "flipProb": 0.3598,
-   "pointCostFY2028": 424569372,
-   "expectedCostFY2028": 445699595,
-   "pointCostSteadyState": 424569372,
-   "expectedCostSteadyState": 445737407,
+   "pointCost": 424569372,
+   "expectedCost": 445737407,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -4360,10 +4033,9 @@
       "lt6": 0.0171,
       "b6to8": 0.1952,
       "b8to10": 0.4867,
-      "b10to13_33": 0.2978,
-      "gte13_33": 0.0032
+      "gte10": 0.301
      },
-     "expectedFY2028": 437725370,
+     "expectedCost": 439797551,
      "flipProb": 0.5133
     },
     {
@@ -4373,10 +4045,9 @@
       "lt6": 0.0014,
       "b6to8": 0.128,
       "b8to10": 0.6402,
-      "b10to13_33": 0.2304,
-      "gte13_33": 0.0001
+      "gte10": 0.2305
      },
-     "expectedFY2028": 445699595,
+     "expectedCost": 445739340,
      "flipProb": 0.3598
     },
     {
@@ -4386,10 +4057,9 @@
       "lt6": 0.0,
       "b6to8": 0.0551,
       "b8to10": 0.7964,
-      "b10to13_33": 0.1485,
-      "gte13_33": 0.0
+      "gte10": 0.1485
      },
-     "expectedFY2028": 444396228,
+     "expectedCost": 444403983,
      "flipProb": 0.2036
     },
     {
@@ -4399,10 +4069,9 @@
       "lt6": 0.0,
       "b6to8": 0.0119,
       "b8to10": 0.9179,
-      "b10to13_33": 0.0701,
-      "gte13_33": 0.0
+      "gte10": 0.0701
      },
-     "expectedFY2028": 436922310,
+     "expectedCost": 436938624,
      "flipProb": 0.0821
     }
    ],
@@ -4448,19 +4117,15 @@
     14.39
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0,
     "b8to10": 0.0079,
-    "b10to13_33": 0.8109,
-    "gte13_33": 0.1812
+    "gte10": 0.9921
    },
-   "flipProb": 0.1891,
-   "pointCostFY2028": 51276218,
-   "expectedCostFY2028": 41851637,
-   "pointCostSteadyState": 51276218,
-   "expectedCostSteadyState": 51141150,
+   "flipProb": 0.0079,
+   "pointCost": 51276218,
+   "expectedCost": 51141150,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -4469,11 +4134,10 @@
       "lt6": 0.0,
       "b6to8": 0.0009,
       "b8to10": 0.043,
-      "b10to13_33": 0.6963,
-      "gte13_33": 0.2597
+      "gte10": 0.956
      },
-     "expectedFY2028": 37190693,
-     "flipProb": 0.3037
+     "expectedCost": 50509437,
+     "flipProb": 0.044
     },
     {
      "k": 1.0,
@@ -4482,11 +4146,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0079,
-      "b10to13_33": 0.8109,
-      "gte13_33": 0.1812
+      "gte10": 0.9921
      },
-     "expectedFY2028": 41851637,
-     "flipProb": 0.1891
+     "expectedCost": 51140826,
+     "flipProb": 0.0079
     },
     {
      "k": 2.0,
@@ -4495,11 +4158,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0003,
-      "b10to13_33": 0.9008,
-      "gte13_33": 0.0988
+      "gte10": 0.9996
      },
-     "expectedFY2028": 46203131,
-     "flipProb": 0.0992
+     "expectedCost": 51270733,
+     "flipProb": 0.0004
     },
     {
      "k": 4.0,
@@ -4508,11 +4170,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.9658,
-      "gte13_33": 0.0342
+      "gte10": 1.0
      },
-     "expectedFY2028": 49520606,
-     "flipProb": 0.0342
+     "expectedCost": 51276207,
+     "flipProb": 0.0
     }
    ],
    "yoy": {
@@ -4557,19 +4218,15 @@
     10.66
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0016,
     "b6to8": 0.1979,
     "b8to10": 0.6976,
-    "b10to13_33": 0.1029,
-    "gte13_33": 0.0
+    "gte10": 0.1029
    },
    "flipProb": 0.3024,
-   "pointCostFY2028": 141366431,
-   "expectedCostFY2028": 134427828,
-   "pointCostSteadyState": 141366431,
-   "expectedCostSteadyState": 134428015,
+   "pointCost": 141366431,
+   "expectedCost": 134428015,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -4578,10 +4235,9 @@
       "lt6": 0.0184,
       "b6to8": 0.257,
       "b8to10": 0.5391,
-      "b10to13_33": 0.1851,
-      "gte13_33": 0.0004
+      "gte10": 0.1855
      },
-     "expectedFY2028": 133628963,
+     "expectedCost": 133706907,
      "flipProb": 0.4609
     },
     {
@@ -4591,10 +4247,9 @@
       "lt6": 0.0016,
       "b6to8": 0.1979,
       "b8to10": 0.6976,
-      "b10to13_33": 0.1029,
-      "gte13_33": 0.0
+      "gte10": 0.1029
      },
-     "expectedFY2028": 134427828,
+     "expectedCost": 134428876,
      "flipProb": 0.3024
     },
     {
@@ -4604,10 +4259,9 @@
       "lt6": 0.0,
       "b6to8": 0.1165,
       "b8to10": 0.8467,
-      "b10to13_33": 0.0368,
-      "gte13_33": 0.0
+      "gte10": 0.0368
      },
-     "expectedFY2028": 135733307,
+     "expectedCost": 135730232,
      "flipProb": 0.1533
     },
     {
@@ -4617,10 +4271,9 @@
       "lt6": 0.0,
       "b6to8": 0.0458,
       "b8to10": 0.9485,
-      "b10to13_33": 0.0057,
-      "gte13_33": 0.0
+      "gte10": 0.0057
      },
-     "expectedFY2028": 138531123,
+     "expectedCost": 138535436,
      "flipProb": 0.0515
     }
    ],
@@ -4666,19 +4319,15 @@
     3.38
    ],
    "share": 0.0,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 1.0,
     "b6to8": 0.0,
     "b8to10": 0.0,
-    "b10to13_33": 0.0,
-    "gte13_33": 0.0
+    "gte10": 0.0
    },
    "flipProb": 0.0,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 0,
-   "pointCostSteadyState": 0,
-   "expectedCostSteadyState": 0,
+   "pointCost": 0,
+   "expectedCost": 0,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -4687,10 +4336,9 @@
       "lt6": 1.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 0,
+     "expectedCost": 0,
      "flipProb": 0.0
     },
     {
@@ -4700,10 +4348,9 @@
       "lt6": 1.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 0,
+     "expectedCost": 0,
      "flipProb": 0.0
     },
     {
@@ -4713,10 +4360,9 @@
       "lt6": 1.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 0,
+     "expectedCost": 0,
      "flipProb": 0.0
     },
     {
@@ -4726,10 +4372,9 @@
       "lt6": 1.0,
       "b6to8": 0.0,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 0,
+     "expectedCost": 0,
      "flipProb": 0.0
     }
    ],
@@ -4775,19 +4420,15 @@
     11.78
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.002,
     "b6to8": 0.1118,
     "b8to10": 0.5667,
-    "b10to13_33": 0.3189,
-    "gte13_33": 0.0006
+    "gte10": 0.3195
    },
    "flipProb": 0.4333,
-   "pointCostFY2028": 170950384,
-   "expectedCostFY2028": 188218249,
-   "pointCostSteadyState": 170950384,
-   "expectedCostSteadyState": 188360034,
+   "pointCost": 170950384,
+   "expectedCost": 188360034,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -4796,10 +4437,9 @@
       "lt6": 0.0208,
       "b6to8": 0.176,
       "b8to10": 0.4332,
-      "b10to13_33": 0.3595,
-      "gte13_33": 0.0105
+      "gte10": 0.37
      },
-     "expectedFY2028": 181280710,
+     "expectedCost": 183981176,
      "flipProb": 0.5668
     },
     {
@@ -4809,10 +4449,9 @@
       "lt6": 0.002,
       "b6to8": 0.1118,
       "b8to10": 0.5667,
-      "b10to13_33": 0.3189,
-      "gte13_33": 0.0006
+      "gte10": 0.3195
      },
-     "expectedFY2028": 188218249,
+     "expectedCost": 188357071,
      "flipProb": 0.4333
     },
     {
@@ -4822,10 +4461,9 @@
       "lt6": 0.0,
       "b6to8": 0.044,
       "b8to10": 0.7025,
-      "b10to13_33": 0.2535,
-      "gte13_33": 0.0
+      "gte10": 0.2535
      },
-     "expectedFY2028": 188855792,
+     "expectedCost": 188856663,
      "flipProb": 0.2975
     },
     {
@@ -4835,10 +4473,9 @@
       "lt6": 0.0,
       "b6to8": 0.0079,
       "b8to10": 0.8181,
-      "b10to13_33": 0.174,
-      "gte13_33": 0.0
+      "gte10": 0.174
      },
-     "expectedFY2028": 185148327,
+     "expectedCost": 185155066,
      "flipProb": 0.1819
     }
    ],
@@ -4884,19 +4521,15 @@
     11.31
    ],
    "share": 0.1,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0004,
     "b6to8": 0.0908,
     "b8to10": 0.653,
-    "b10to13_33": 0.2557,
-    "gte13_33": 0.0
+    "gte10": 0.2557
    },
    "flipProb": 0.347,
-   "pointCostFY2028": 755741188,
-   "expectedCostFY2028": 817680287,
-   "pointCostSteadyState": 755741188,
-   "expectedCostSteadyState": 817720590,
+   "pointCost": 755741188,
+   "expectedCost": 817720590,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -4905,10 +4538,9 @@
       "lt6": 0.0094,
       "b6to8": 0.1635,
       "b8to10": 0.5058,
-      "b10to13_33": 0.3187,
-      "gte13_33": 0.0025
+      "gte10": 0.3212
      },
-     "expectedFY2028": 805405127,
+     "expectedCost": 808207752,
      "flipProb": 0.4942
     },
     {
@@ -4918,10 +4550,9 @@
       "lt6": 0.0004,
       "b6to8": 0.0908,
       "b8to10": 0.653,
-      "b10to13_33": 0.2557,
-      "gte13_33": 0.0
+      "gte10": 0.2557
      },
-     "expectedFY2028": 817680287,
+     "expectedCost": 817721698,
      "flipProb": 0.347
     },
     {
@@ -4931,10 +4562,9 @@
       "lt6": 0.0,
       "b6to8": 0.0297,
       "b8to10": 0.7937,
-      "b10to13_33": 0.1766,
-      "gte13_33": 0.0
+      "gte10": 0.1766
      },
-     "expectedFY2028": 811236771,
+     "expectedCost": 811248565,
      "flipProb": 0.2063
     },
     {
@@ -4944,10 +4574,9 @@
       "lt6": 0.0,
       "b6to8": 0.0038,
       "b8to10": 0.9016,
-      "b10to13_33": 0.0946,
-      "gte13_33": 0.0
+      "gte10": 0.0946
      },
-     "expectedFY2028": 790026042,
+     "expectedCost": 790081278,
      "flipProb": 0.0984
     }
    ],
@@ -4993,19 +4622,15 @@
     7.41
    ],
    "share": 0.0,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.6853,
     "b6to8": 0.3098,
     "b8to10": 0.0049,
-    "b10to13_33": 0.0,
-    "gte13_33": 0.0
+    "gte10": 0.0
    },
    "flipProb": 0.3147,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 6531302,
-   "pointCostSteadyState": 0,
-   "expectedCostSteadyState": 6531302,
+   "pointCost": 0,
+   "expectedCost": 6531302,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -5014,10 +4639,9 @@
       "lt6": 0.6335,
       "b6to8": 0.3325,
       "b8to10": 0.0336,
-      "b10to13_33": 0.0005,
-      "gte13_33": 0.0
+      "gte10": 0.0005
      },
-     "expectedFY2028": 8193117,
+     "expectedCost": 8191457,
      "flipProb": 0.3665
     },
     {
@@ -5027,10 +4651,9 @@
       "lt6": 0.6853,
       "b6to8": 0.3098,
       "b8to10": 0.0049,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 6531302,
+     "expectedCost": 6529226,
      "flipProb": 0.3147
     },
     {
@@ -5040,10 +4663,9 @@
       "lt6": 0.7525,
       "b6to8": 0.2474,
       "b8to10": 0.0001,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 5059825,
+     "expectedCost": 5058496,
      "flipProb": 0.2475
     },
     {
@@ -5053,10 +4675,9 @@
       "lt6": 0.8327,
       "b6to8": 0.1673,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 3417969,
+     "expectedCost": 3420739,
      "flipProb": 0.1673
     }
    ],
@@ -5102,19 +4723,15 @@
     7.38
    ],
    "share": 0.0,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.728,
     "b6to8": 0.2668,
     "b8to10": 0.0052,
-    "b10to13_33": 0.0,
-    "gte13_33": 0.0
+    "gte10": 0.0
    },
    "flipProb": 0.272,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 2076853,
-   "pointCostSteadyState": 0,
-   "expectedCostSteadyState": 2076853,
+   "pointCost": 0,
+   "expectedCost": 2076853,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -5123,10 +4740,9 @@
       "lt6": 0.6661,
       "b6to8": 0.2991,
       "b8to10": 0.0342,
-      "b10to13_33": 0.0007,
-      "gte13_33": 0.0
+      "gte10": 0.0007
      },
-     "expectedFY2028": 2769262,
+     "expectedCost": 2769728,
      "flipProb": 0.3339
     },
     {
@@ -5136,10 +4752,9 @@
       "lt6": 0.728,
       "b6to8": 0.2668,
       "b8to10": 0.0052,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 2076853,
+     "expectedCost": 2077625,
      "flipProb": 0.272
     },
     {
@@ -5149,10 +4764,9 @@
       "lt6": 0.8046,
       "b6to8": 0.1952,
       "b8to10": 0.0001,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 1465195,
+     "expectedCost": 1464321,
      "flipProb": 0.1954
     },
     {
@@ -5162,10 +4776,9 @@
       "lt6": 0.8876,
       "b6to8": 0.1124,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 842422,
+     "expectedCost": 843169,
      "flipProb": 0.1124
     }
    ],
@@ -5211,19 +4824,15 @@
     8.02
    ],
    "share": 0.0,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.6815,
     "b6to8": 0.2927,
     "b8to10": 0.0254,
-    "b10to13_33": 0.0003,
-    "gte13_33": 0.0
+    "gte10": 0.0003
    },
    "flipProb": 0.3185,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 1133840,
-   "pointCostSteadyState": 0,
-   "expectedCostSteadyState": 1133840,
+   "pointCost": 0,
+   "expectedCost": 1133840,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -5232,10 +4841,9 @@
       "lt6": 0.6298,
       "b6to8": 0.2857,
       "b8to10": 0.0767,
-      "b10to13_33": 0.0078,
-      "gte13_33": 0.0
+      "gte10": 0.0078
      },
-     "expectedFY2028": 1521951,
+     "expectedCost": 1521873,
      "flipProb": 0.3702
     },
     {
@@ -5245,10 +4853,9 @@
       "lt6": 0.6815,
       "b6to8": 0.2927,
       "b8to10": 0.0254,
-      "b10to13_33": 0.0003,
-      "gte13_33": 0.0
+      "gte10": 0.0003
      },
-     "expectedFY2028": 1133840,
+     "expectedCost": 1134005,
      "flipProb": 0.3185
     },
     {
@@ -5258,10 +4865,9 @@
       "lt6": 0.7478,
       "b6to8": 0.2493,
       "b8to10": 0.0029,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 839697,
+     "expectedCost": 839965,
      "flipProb": 0.2522
     },
     {
@@ -5271,10 +4877,9 @@
       "lt6": 0.8274,
       "b6to8": 0.1725,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 568054,
+     "expectedCost": 568192,
      "flipProb": 0.1726
     }
    ],
@@ -5320,19 +4925,15 @@
     14.89
    ],
    "share": 0.15,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.0,
     "b6to8": 0.0005,
     "b8to10": 0.0378,
-    "b10to13_33": 0.742,
-    "gte13_33": 0.2197
+    "gte10": 0.9617
    },
-   "flipProb": 0.258,
-   "pointCostFY2028": 266034286,
-   "expectedCostFY2028": 204146666,
-   "pointCostSteadyState": 266034286,
-   "expectedCostSteadyState": 262591232,
+   "flipProb": 0.0383,
+   "pointCost": 266034286,
+   "expectedCost": 262591232,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -5341,11 +4942,10 @@
       "lt6": 0.0003,
       "b6to8": 0.0096,
       "b8to10": 0.0954,
-      "b10to13_33": 0.6024,
-      "gte13_33": 0.2923
+      "gte10": 0.8947
      },
-     "expectedFY2028": 178036468,
-     "flipProb": 0.3976
+     "expectedCost": 255794455,
+     "flipProb": 0.1053
     },
     {
      "k": 1.0,
@@ -5354,11 +4954,10 @@
       "lt6": 0.0,
       "b6to8": 0.0005,
       "b8to10": 0.0378,
-      "b10to13_33": 0.742,
-      "gte13_33": 0.2197
+      "gte10": 0.9617
      },
-     "expectedFY2028": 204146666,
-     "flipProb": 0.258
+     "expectedCost": 262596319,
+     "flipProb": 0.0383
     },
     {
      "k": 2.0,
@@ -5367,11 +4966,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0061,
-      "b10to13_33": 0.8568,
-      "gte13_33": 0.1371
+      "gte10": 0.9939
      },
-     "expectedFY2028": 229021334,
-     "flipProb": 0.1432
+     "expectedCost": 265487663,
+     "flipProb": 0.0061
     },
     {
      "k": 4.0,
@@ -5380,11 +4978,10 @@
       "lt6": 0.0,
       "b6to8": 0.0,
       "b8to10": 0.0002,
-      "b10to13_33": 0.9388,
-      "gte13_33": 0.061
+      "gte10": 0.9998
      },
-     "expectedFY2028": 249790455,
-     "flipProb": 0.0612
+     "expectedCost": 266016678,
+     "flipProb": 0.0002
     }
    ],
    "yoy": {
@@ -5429,19 +5026,15 @@
     8.81
    ],
    "share": 0.05,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.1466,
     "b6to8": 0.7165,
     "b8to10": 0.1363,
-    "b10to13_33": 0.0006,
-    "gte13_33": 0.0
+    "gte10": 0.0006
    },
    "flipProb": 0.2835,
-   "pointCostFY2028": 100115546,
-   "expectedCostFY2028": 99211415,
-   "pointCostSteadyState": 100115546,
-   "expectedCostSteadyState": 99211415,
+   "pointCost": 100115546,
+   "expectedCost": 99211415,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -5450,10 +5043,9 @@
       "lt6": 0.2286,
       "b6to8": 0.5518,
       "b8to10": 0.2086,
-      "b10to13_33": 0.011,
-      "gte13_33": 0.0
+      "gte10": 0.011
      },
-     "expectedFY2028": 100306275,
+     "expectedCost": 100305016,
      "flipProb": 0.4482
     },
     {
@@ -5463,10 +5055,9 @@
       "lt6": 0.1466,
       "b6to8": 0.7165,
       "b8to10": 0.1363,
-      "b10to13_33": 0.0006,
-      "gte13_33": 0.0
+      "gte10": 0.0006
      },
-     "expectedFY2028": 99211415,
+     "expectedCost": 99211322,
      "flipProb": 0.2835
     },
     {
@@ -5476,10 +5067,9 @@
       "lt6": 0.0685,
       "b6to8": 0.8706,
       "b8to10": 0.0609,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 99348811,
+     "expectedCost": 99349019,
      "flipProb": 0.1294
     },
     {
@@ -5489,10 +5079,9 @@
       "lt6": 0.0177,
       "b6to8": 0.9679,
       "b8to10": 0.0143,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 99772084,
+     "expectedCost": 99772299,
      "flipProb": 0.0321
     }
    ],
@@ -5538,19 +5127,15 @@
     8.65
    ],
    "share": 0.05,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.2456,
     "b6to8": 0.6587,
     "b8to10": 0.0952,
-    "b10to13_33": 0.0005,
-    "gte13_33": 0.0
+    "gte10": 0.0005
    },
    "flipProb": 0.3413,
-   "pointCostFY2028": 27906353,
-   "expectedCostFY2028": 23734154,
-   "pointCostSteadyState": 27906353,
-   "expectedCostSteadyState": 23734154,
+   "pointCost": 27906353,
+   "expectedCost": 23734154,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -5559,10 +5144,9 @@
       "lt6": 0.3132,
       "b6to8": 0.509,
       "b8to10": 0.168,
-      "b10to13_33": 0.0098,
-      "gte13_33": 0.0
+      "gte10": 0.0098
      },
-     "expectedFY2028": 24397708,
+     "expectedCost": 24398717,
      "flipProb": 0.491
     },
     {
@@ -5572,10 +5156,9 @@
       "lt6": 0.2456,
       "b6to8": 0.6587,
       "b8to10": 0.0952,
-      "b10to13_33": 0.0005,
-      "gte13_33": 0.0
+      "gte10": 0.0005
      },
-     "expectedFY2028": 23734154,
+     "expectedCost": 23734025,
      "flipProb": 0.3413
     },
     {
@@ -5585,10 +5168,9 @@
       "lt6": 0.1652,
       "b6to8": 0.8025,
       "b8to10": 0.0323,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 24198341,
+     "expectedCost": 24197594,
      "flipProb": 0.1975
     },
     {
@@ -5598,10 +5180,9 @@
       "lt6": 0.0843,
       "b6to8": 0.9112,
       "b8to10": 0.0045,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 25678580,
+     "expectedCost": 25680715,
      "flipProb": 0.0888
     }
    ],
@@ -5647,19 +5228,15 @@
     7.32
    ],
    "share": 0.0,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.6339,
     "b6to8": 0.3635,
     "b8to10": 0.0027,
-    "b10to13_33": 0.0,
-    "gte13_33": 0.0
+    "gte10": 0.0
    },
    "flipProb": 0.3661,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 25094325,
-   "pointCostSteadyState": 0,
-   "expectedCostSteadyState": 25094325,
+   "pointCost": 0,
+   "expectedCost": 25094325,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -5668,10 +5245,9 @@
       "lt6": 0.5956,
       "b6to8": 0.38,
       "b8to10": 0.0243,
-      "b10to13_33": 0.0001,
-      "gte13_33": 0.0
+      "gte10": 0.0001
      },
-     "expectedFY2028": 29187555,
+     "expectedCost": 29182943,
      "flipProb": 0.4044
     },
     {
@@ -5681,10 +5257,9 @@
       "lt6": 0.6339,
       "b6to8": 0.3635,
       "b8to10": 0.0027,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 25094325,
+     "expectedCost": 25089419,
      "flipProb": 0.3661
     },
     {
@@ -5694,10 +5269,9 @@
       "lt6": 0.6858,
       "b6to8": 0.3142,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 21385421,
+     "expectedCost": 21391734,
      "flipProb": 0.3142
     },
     {
@@ -5707,10 +5281,9 @@
       "lt6": 0.7531,
       "b6to8": 0.2469,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 16800315,
+     "expectedCost": 16793328,
      "flipProb": 0.2469
     }
    ],
@@ -5756,19 +5329,15 @@
     6.37
    ],
    "share": 0.0,
-   "delayedFY2028": false,
    "binProbs": {
     "lt6": 0.9514,
     "b6to8": 0.0481,
     "b8to10": 0.0005,
-    "b10to13_33": 0.0,
-    "gte13_33": 0.0
+    "gte10": 0.0
    },
    "flipProb": 0.0486,
-   "pointCostFY2028": 0,
-   "expectedCostFY2028": 148249,
-   "pointCostSteadyState": 0,
-   "expectedCostSteadyState": 148249,
+   "pointCost": 0,
+   "expectedCost": 148249,
    "sampleScenarios": [
     {
      "k": 0.5,
@@ -5777,10 +5346,9 @@
       "lt6": 0.8782,
       "b6to8": 0.1116,
       "b8to10": 0.01,
-      "b10to13_33": 0.0003,
-      "gte13_33": 0.0
+      "gte10": 0.0003
      },
-     "expectedFY2028": 399140,
+     "expectedCost": 398921,
      "flipProb": 0.1218
     },
     {
@@ -5790,10 +5358,9 @@
       "lt6": 0.9514,
       "b6to8": 0.0481,
       "b8to10": 0.0005,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 148249,
+     "expectedCost": 148274,
      "flipProb": 0.0486
     },
     {
@@ -5803,10 +5370,9 @@
       "lt6": 0.9905,
       "b6to8": 0.0095,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 28658,
+     "expectedCost": 28720,
      "flipProb": 0.0095
     },
     {
@@ -5816,10 +5382,9 @@
       "lt6": 0.9995,
       "b6to8": 0.0005,
       "b8to10": 0.0,
-      "b10to13_33": 0.0,
-      "gte13_33": 0.0
+      "gte10": 0.0
      },
-     "expectedFY2028": 1371,
+     "expectedCost": 1372,
      "flipProb": 0.0005
     }
    ],

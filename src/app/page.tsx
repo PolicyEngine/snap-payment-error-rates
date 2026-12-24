@@ -1,37 +1,40 @@
 import Link from "next/link";
 import { ErrorRateExplorer } from "@/components/ErrorRateExplorer";
-import { LawNotice } from "@/components/LawNotice";
 import { DATA, money } from "@/lib/obbba";
 
 export default function Home() {
   const national = DATA.national;
-  const ny = DATA.states.find((s) => s.abbrev === "NY")!;
+  const mi = DATA.states.find((s) => s.abbrev === "MI")!;
   return (
     <section className="min-h-screen px-5 pb-12 pt-28 md:px-8 md:pt-32">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8">
-        <LawNotice />
         <div className="grid gap-8 border-b border-[var(--border)] pb-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.15fr)] lg:items-end">
           <div>
             <p className="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
               SNAP quality control · FY2025 rates published June 24, 2026
             </p>
             <h1 className="max-w-[760px] text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[var(--foreground)] md:text-6xl">
-              SNAP error rates now carry a price. How much of the bill is
+              SNAP error rates will set what states pay. How much of the bill is
               statistical noise?
             </h1>
           </div>
           <div className="max-w-[660px] text-base leading-7 text-[var(--color-gray-600)] md:text-lg">
             <p>
-              Starting FY2028, states pay 0–15% of SNAP benefit costs based on
-              their measured payment error rate (
+              From fiscal year 2030, which begins October 1, 2029, states pay
+              0–15% of SNAP benefit costs based on their measured payment error
+              rate from three years earlier (
               <code className="rounded bg-[var(--color-gray-100)] px-1.5 py-0.5 font-mono text-[0.85em] text-[var(--foreground)]">
                 7 U.S.C. 2013(a)(2)
               </code>
-              , added by OBBBA §10105). But each state&apos;s rate comes from a
-              quality-control review of a few hundred to a thousand cases — a
-              sample, with sampling error. Near a 6%, 8%, 10%, or 13.33%
-              cutoff, the difference between bands — often nine figures — can
-              come down to the draw.
+              ). The farm bill signed on December 23, 2026 moved that start
+              from fiscal year 2028. The FY2027 rate sets the first share, and
+              it&apos;s due by June 30, 2028. Until then, this page shows what
+              each state&apos;s FY2025 rate, the latest published, would cost.
+              Each rate comes from a quality-control review of a few hundred to
+              a thousand cases — a sample, with sampling error. Near a 6%, 8%
+              or 10% cutoff, the draw can decide which band a state lands in,
+              and each band is worth another 5% of benefits: more than $100
+              million a year in 12 states.
             </p>
           </div>
         </div>
@@ -43,19 +46,19 @@ export default function Home() {
             detail={`${national.fy2025.over.toFixed(2)}% overpayments + ${national.fy2025.under.toFixed(2)}% underpayments; tolerance threshold $57`}
           />
           <Stat
-            label="FY2028 state bill at published rates"
-            value={money(national.totalPointCostFY2028)}
-            detail={`Statutory shares × FY2025 issuance of ${money(national.issuanceFY2025)}; ${national.delayedStatesFY2028.length} jurisdictions delayed to FY2029`}
+            label="Yearly state cost at FY2025 rates"
+            value={money(national.totalPointCost)}
+            detail={`Statutory shares × FY2025 issuance of ${money(national.issuanceFY2025)}. FY2025 rates don't set any state's bill.`}
           />
           <Stat
             label="Noise-weighted expectation"
-            value={money(national.totalExpectedCostFY2028)}
+            value={money(national.totalExpectedCost)}
             detail="Probability-weighted across bands a re-measured rate could land in"
           />
           <Stat
-            label="New York's band-flip risk"
-            value={`${Math.round(ny.flipProb * 100)}%`}
-            detail={`Measured ${ny.fy2025.per.toFixed(2)}%, just ${(20 / 1.5 - ny.fy2025.per).toFixed(2)}ppt below the 13.33% delay line`}
+            label="Michigan's band-flip risk"
+            value={`${Math.round(mi.flipProb * 100)}%`}
+            detail={`Measured ${mi.fy2025.per.toFixed(2)}%, just ${(10 - mi.fy2025.per).toFixed(2)}ppt below the 10% cutoff`}
           />
         </div>
 

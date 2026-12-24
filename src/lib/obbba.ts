@@ -1,12 +1,7 @@
 import statesJson from "@/data/states.json";
 
-/** OBBBA cost-share bands (7 U.S.C. 2013(a)(2)(B)(i)) plus the delay split.
- * The statute has four share tiers; we split the 15% tier at the delay
- * threshold (PER × 1.5 ≥ 20%, i.e. ≥ 13.33%) because draws above it delay a
- * state's first cost-share year rather than billing it (B)(iii). */
-export const DELAY_THRESHOLD = 20 / 1.5;
-
-export type BandKey = "lt6" | "b6to8" | "b8to10" | "b10to13_33" | "gte13_33";
+/** The four cost-share bands in 7 U.S.C. 2013(a)(2)(B)(i). */
+export type BandKey = "lt6" | "b6to8" | "b8to10" | "gte10";
 
 export type Band = {
   key: BandKey;
@@ -14,29 +9,13 @@ export type Band = {
   lo: number;
   hi: number;
   share: number;
-  delayed: boolean;
 };
 
 export const BANDS: Band[] = [
-  { key: "lt6", label: "<6%", lo: 0, hi: 6, share: 0, delayed: false },
-  { key: "b6to8", label: "6–8%", lo: 6, hi: 8, share: 0.05, delayed: false },
-  { key: "b8to10", label: "8–10%", lo: 8, hi: 10, share: 0.1, delayed: false },
-  {
-    key: "b10to13_33",
-    label: "10–13.33%",
-    lo: 10,
-    hi: DELAY_THRESHOLD,
-    share: 0.15,
-    delayed: false,
-  },
-  {
-    key: "gte13_33",
-    label: "≥13.33%",
-    lo: DELAY_THRESHOLD,
-    hi: Infinity,
-    share: 0.15,
-    delayed: true,
-  },
+  { key: "lt6", label: "<6%", lo: 0, hi: 6, share: 0 },
+  { key: "b6to8", label: "6–8%", lo: 6, hi: 8, share: 0.05 },
+  { key: "b8to10", label: "8–10%", lo: 8, hi: 10, share: 0.1 },
+  { key: "gte10", label: "≥10%", lo: 10, hi: Infinity, share: 0.15 },
 ];
 
 export function shareFor(per: number): number {
@@ -100,18 +79,10 @@ export function bandFor(per: number): Band {
   return BANDS.find((b) => per >= b.lo && per < b.hi) ?? BANDS[BANDS.length - 1];
 }
 
-/** Probability-weighted FY2028 cost: the ≥13.33% band bills $0 in FY2028
- * because implementation is delayed for those draws. */
-export function expectedCostFY2028(
-  per: number,
-  se: number,
-  issuance: number,
-): number {
+/** Probability-weighted yearly cost across the four bands. */
+export function expectedCost(per: number, se: number, issuance: number): number {
   const probs = bandProbabilities(per, se);
-  return BANDS.reduce(
-    (sum, b) => sum + (b.delayed ? 0 : b.share) * probs[b.key] * issuance,
-    0,
-  );
+  return BANDS.reduce((sum, b) => sum + b.share * probs[b.key] * issuance, 0);
 }
 
 export function flipProbability(per: number, se: number): number {
