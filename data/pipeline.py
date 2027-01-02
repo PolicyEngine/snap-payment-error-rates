@@ -20,14 +20,13 @@ Outputs:
     series, sampling SEs, OBBBA cost-share bins and probabilities, dollar
     exposure, sample-size counterfactuals, and signal-vs-noise decomposition.
 
-Statutory basis (Food and Nutrition Act §4(a), as amended by OBBBA §10105,
-Pub. L. 119-21; 7 U.S.C. 2013(a)(2)):
+Statutory basis (Food and Nutrition Act §4(a)(2); 7 U.S.C. 2013(a)(2), as added
+by OBBBA §10105, Pub. L. 119-21, and amended by H.R. 11270 §4102, signed
+December 23, 2026):
   (B)(i)  state share of benefit cost: <6% -> 0%; 6-<8% -> 5%; 8-<10% -> 10%;
-          >=10% -> 15%, beginning FY2028.
-  (B)(ii) FY2028 uses the state-elected FY2025 OR FY2026 PER; FY2029+ uses the
-          PER of the third preceding fiscal year.
-  (B)(iii) implementation is delayed to FY2029 (FY2030) for states whose
-          FY2025 (FY2026) PER x 1.5 >= 20% — i.e. PER >= 13.33%.
+          >=10% -> 15%, beginning FY2030.
+  (B)(ii) each fiscal year uses the PER of the third preceding fiscal year, so
+          the FY2027 PER sets the FY2030 share. FY2025 PERs stand in for it here.
 """
 
 from __future__ import annotations
@@ -62,8 +61,6 @@ TOLERANCE_FY2024 = 56.0
 QC_PUF_URL = "https://snapqcdata.net/sites/default/files/2026-05/qcfy2024_csv.zip"
 QC_PUF_SHA256 = "0f3230a4318307d3088382546095eebfde03e781da6f65c9eac7f077bd4263f4"
 QC_PUF_MEMBER = "qc_pub_fy2024.csv"
-
-DELAY_THRESHOLD = 20.0 / 1.5  # PER x 1.5 >= 20%  <=>  PER >= 13.333...%
 
 BOOTSTRAP_REPS = 1000
 SEED = 20260709
@@ -251,8 +248,7 @@ SHARE_BINS = [
     ("lt6", 0.0, 6.0, 0.00),
     ("b6to8", 6.0, 8.0, 0.05),
     ("b8to10", 8.0, 10.0, 0.10),
-    ("b10to13_33", 10.0, DELAY_THRESHOLD, 0.15),
-    ("gte13_33", DELAY_THRESHOLD, math.inf, 0.15),
+    ("gte10", 10.0, math.inf, 0.15),
 ]
 
 
@@ -289,19 +285,12 @@ def bin_probabilities(per: float, se: float) -> dict[str, float]:
     return {k: v / total for k, v in probs.items()}
 
 
-def cost_views(per: float, se: float, issuance: float, delayed: bool):
-    """Point and probability-weighted FY2028 exposure, plus steady-state."""
+def cost_views(per: float, se: float, issuance: float):
+    """Band chances, cost at the published rate, and probability-weighted cost."""
     probs = bin_probabilities(per, se)
-    point_share = share_for(per)
-    point_fy2028 = 0.0 if delayed else point_share * issuance
-    # FY2028 expected view mirrors Diane's table: the >=13.33 band carries a
-    # temporary 0% share because implementation is delayed for those draws.
-    expected_fy2028 = sum(
-        (0.0 if key == "gte13_33" else share) * probs[key] * issuance
-        for key, _, _, share in SHARE_BINS
-    )
-    steady_expected = sum(share * probs[key] * issuance for key, _, _, share in SHARE_BINS)
-    return probs, point_fy2028, expected_fy2028, point_share * issuance, steady_expected
+    point = share_for(per) * issuance
+    expected = sum(share * probs[key] * issuance for key, _, _, share in SHARE_BINS)
+    return probs, point, expected
 
 
 def main() -> None:
@@ -322,10 +311,7 @@ def main() -> None:
         rec25 = tables[2025][0][name]
         q = qc[name]
         se25 = q["cv"] * per25 if per25 else float("nan")
-        delayed = per25 * 1.5 >= 20.0
-        probs, point_fy2028, expected_fy2028, point_steady, expected_steady = cost_views(
-            per25, se25, issuance[name], delayed
-        )
+        probs, point, expected = cost_views(per25, se25, issuance[name])
         point_bin_key = next(
             key for key, lo, hi, _ in SHARE_BINS if lo <= per25 < hi
         )
@@ -335,13 +321,13 @@ def main() -> None:
         sample_scenarios = []
         for k in (0.5, 1.0, 2.0, 4.0):
             se_k = se25 / math.sqrt(k)
-            p_k, _, exp_k, _, _ = cost_views(per25, se_k, issuance[name], delayed)
+            p_k, _, exp_k = cost_views(per25, se_k, issuance[name])
             sample_scenarios.append(
                 {
                     "k": k,
                     "sePpt": round(se_k, 3),
                     "binProbs": {b: round(v, 4) for b, v in p_k.items()},
-                    "expectedFY2028": round(exp_k),
+                    "expectedCost": round(exp_k),
                     "flipProb": round(1 - p_k[point_bin_key], 4),
                 }
             )
@@ -368,13 +354,10 @@ def main() -> None:
                 "sePpt": round(se25, 3),
                 "ci95": [round(per25 - 1.96 * se25, 2), round(per25 + 1.96 * se25, 2)],
                 "share": share_for(per25),
-                "delayedFY2028": delayed,
                 "binProbs": {b: round(v, 4) for b, v in probs.items()},
                 "flipProb": round(flip_prob, 4),
-                "pointCostFY2028": round(point_fy2028),
-                "expectedCostFY2028": round(expected_fy2028),
-                "pointCostSteadyState": round(point_steady),
-                "expectedCostSteadyState": round(expected_steady),
+                "pointCost": round(point),
+                "expectedCost": round(expected),
                 "sampleScenarios": sample_scenarios,
                 "yoy": {
                     "recentYears": RECENT_YEARS,
@@ -387,23 +370,20 @@ def main() -> None:
             }
         )
 
-    total_point = sum(s["pointCostFY2028"] for s in states_out)
-    total_expected = sum(s["expectedCostFY2028"] for s in states_out)
-    total_steady = sum(s["pointCostSteadyState"] for s in states_out)
-    delayed_states = [s["abbrev"] for s in states_out if s["delayedFY2028"]]
+    total_point = sum(s["pointCost"] for s in states_out)
+    total_expected = sum(s["expectedCost"] for s in states_out)
 
     out = {
         "meta": {
-            "generated": "2026-07-09",
-            "statute": "7 U.S.C. 2013(a)(2), as added by Pub. L. 119-21 §10105 (OBBBA)",
+            "generated": "2026-12-24",
+            "statute": "7 U.S.C. 2013(a)(2), as added by Pub. L. 119-21 §10105 (OBBBA) and amended by H.R. 11270 §4102",
             "bins": [
                 {"range": "<6%", "share": 0.0},
                 {"range": "6–<8%", "share": 0.05},
                 {"range": "8–<10%", "share": 0.10},
                 {"range": "≥10%", "share": 0.15},
             ],
-            "delayRule": "PER × 1.5 ≥ 20% (≥13.33%) in FY2025 delays a state's first cost-share year to FY2029; in FY2026, to FY2030 (7 U.S.C. 2013(a)(2)(B)(iii)).",
-            "electionRule": "FY2028 uses the state's FY2025 or FY2026 PER at the state's election; FY2029+ uses the third preceding fiscal year (7 U.S.C. 2013(a)(2)(B)(ii)).",
+            "rateYearRule": "From FY2030, each fiscal year uses the state's PER for the third preceding fiscal year, so the FY2027 PER sets the FY2030 share (7 U.S.C. 2013(a)(2)(B)(ii)).",
             "perSource": "FNS/FNA SNAP payment error rate tables, FY2017–19 and FY2022–25 (FY2020–21 not published under COVID QC waivers).",
             "issuanceSource": "FNA National Data Bank, SNAP monthly state benefit summary FY2025 (P-EBT excluded), data as of 2026-06-12.",
             "seSource": "Bootstrap (B=1000) of the dollar-weighted error ratio on the FY2024 SNAP QC public-use file (n=44,891), FY2024 $56 tolerance applied; state CVs scaled to official FY2025 rates.",
@@ -414,10 +394,8 @@ def main() -> None:
             "series": {str(y): national_series[y]["per"] for y in YEARS},
             "fy2025": national_series[2025],
             "issuanceFY2025": round(issuance_total),
-            "totalPointCostFY2028": total_point,
-            "totalExpectedCostFY2028": total_expected,
-            "totalPointCostSteadyState": total_steady,
-            "delayedStatesFY2028": delayed_states,
+            "totalPointCost": total_point,
+            "totalExpectedCost": total_expected,
         },
         "states": states_out,
     }
@@ -427,17 +405,15 @@ def main() -> None:
 
     # Console validation summary.
     print(f"states: {len(states_out)}; FY25 issuance total: ${issuance_total/1e9:.1f}B")
-    print(f"FY2028 point cost (delayed states at $0): ${total_point/1e9:.2f}B")
-    print(f"FY2028 expected cost (noise-weighted):    ${total_expected/1e9:.2f}B")
-    print(f"Steady-state point cost (no delay):        ${total_steady/1e9:.2f}B")
-    print(f"delayed via FY2025 rate: {delayed_states}")
+    print(f"point cost at FY2025 rates:       ${total_point/1e9:.2f}B")
+    print(f"expected cost (noise-weighted):   ${total_expected/1e9:.2f}B")
     for ab in ("CA", "NY", "AZ", "TX", "AK", "SD", "VI"):
         s = next(x for x in states_out if x["abbrev"] == ab)
         print(
             f"  {ab}: per25={s['fy2025']['per']:5.2f} se={s['sePpt']:.2f} "
             f"n={s['qc']['n']:5d} pufPer={s['qc']['pufPer']:5.2f} "
-            f"flip={s['flipProb']:.0%} cost=${s['pointCostFY2028']/1e6:.0f}M "
-            f"exp=${s['expectedCostFY2028']/1e6:.0f}M yoyRatio={s['yoy']['noiseRatio']}"
+            f"flip={s['flipProb']:.0%} cost=${s['pointCost']/1e6:.0f}M "
+            f"exp=${s['expectedCost']/1e6:.0f}M yoyRatio={s['yoy']['noiseRatio']}"
         )
 
 

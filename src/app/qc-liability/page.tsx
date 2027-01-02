@@ -16,8 +16,8 @@ export default function QcLiability() {
           This page computes the <em>pre-OBBBA</em> quality-control liability
           system — 7 CFR 275.23(d)(2), which remains in force — where liability
           attaches after consecutive years above 105% of the national
-          performance measure. The new OBBBA cost share (0–15% of benefits from
-          FY2028) is a separate regime:{" "}
+          performance measure. The cost share that starts in FY2030
+          (0–15% of benefits) is a separate regime:{" "}
           <Link
             href="/"
             className="font-semibold text-[var(--primary)] underline decoration-[var(--color-gray-400)] underline-offset-2 hover:text-[var(--color-teal-700)]"

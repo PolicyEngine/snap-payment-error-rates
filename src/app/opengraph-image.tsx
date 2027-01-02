@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { DATA, money } from "@/lib/obbba";
 
 // Read fonts off disk so we need the Node runtime, not the Edge one.
 export const runtime = "nodejs";
@@ -72,7 +73,7 @@ export default function OpengraphImage() {
           style={{
             position: "absolute",
             right: 80,
-            bottom: 96,
+            bottom: 146,
             display: "flex",
             alignItems: "flex-end",
             gap: 10,
@@ -120,7 +121,7 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 80,
+              fontSize: 70,
               fontWeight: 600,
               letterSpacing: -2.5,
               lineHeight: 1.06,
@@ -128,7 +129,7 @@ export default function OpengraphImage() {
               maxWidth: 980,
             }}
           >
-            SNAP error rates now carry a price. How much is noise?
+            SNAP error rates will set what states pay. How much is noise?
           </div>
           <div
             style={{
@@ -136,11 +137,11 @@ export default function OpengraphImage() {
               fontSize: 29,
               lineHeight: 1.4,
               color: GRAY_600,
-              maxWidth: 860,
+              maxWidth: 770,
             }}
           >
-            FY2025 payment error rates, the 0–15% state cost share, and the
-            sampling error that decides nine-figure band assignments.
+            FY2025 payment error rates, the 0–15% share of benefit costs each
+            would mean from FY2030, and how much of that is sampling noise.
           </div>
         </div>
 
@@ -151,14 +152,15 @@ export default function OpengraphImage() {
             alignItems: "center",
             gap: 14,
             fontFamily: "JetBrains Mono",
-            fontSize: 22,
-            letterSpacing: 2,
+            fontSize: 20,
+            letterSpacing: 1,
             color: GRAY_500,
           }}
         >
           <span
             style={{
               display: "flex",
+              whiteSpace: "nowrap",
               padding: "8px 16px",
               border: `1px solid ${BORDER}`,
               borderRadius: 6,
@@ -167,7 +169,9 @@ export default function OpengraphImage() {
           >
             7 U.S.C. 2013(a)(2)
           </span>
-          <span>FY2025 rates · 53 state agencies · $9.4B at stake</span>
+          <span>
+            {`FY2025 rates · 53 state agencies · ${money(DATA.national.totalPointCost)} a year`}
+          </span>
         </div>
       </div>
     ),

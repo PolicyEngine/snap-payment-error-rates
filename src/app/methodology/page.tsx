@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LawNotice } from "@/components/LawNotice";
-import { DATA } from "@/lib/obbba";
 
 export const metadata: Metadata = {
   title: "Methodology — SNAP payment error rates | PolicyEngine",
@@ -18,7 +16,12 @@ const SOURCES: Array<{ label: string; url: string; note: string }> = [
   {
     label: "7 U.S.C. 2013(a)(2) — quality control incentives",
     url: "https://uscode.house.gov/view.xhtml?req=(title:7%20section:2013)",
-    note: "Added by Pub. L. 119-21 §10105 (One Big Beautiful Bill Act): share tiers (B)(i), rate-year election (B)(ii), delayed implementation (B)(iii).",
+    note: "Added by Pub. L. 119-21 §10105 (One Big Beautiful Bill Act) and amended by H.R. 11270 §4102: share tiers (B)(i), rate year (B)(ii).",
+  },
+  {
+    label: "H.R. 11270, section 4102 — State cost share delay",
+    url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/pdf/BILLS-119hr11270enr.pdf#page=123",
+    note: "Signed December 23, 2026. Starts the state share in FY2030, sets each year's share by the rate from three years earlier, and repeals the choice of year and the delay.",
   },
   {
     label: "FNA National Data Bank, SNAP state benefit summary FY2025",
@@ -41,9 +44,6 @@ export default function Methodology() {
   return (
     <section className="min-h-screen px-5 pb-16 pt-28 md:px-8 md:pt-32">
       <div className="mx-auto w-full max-w-[860px]">
-        <div className="mb-8">
-          <LawNotice />
-        </div>
         <p className="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
           Methodology
         </p>
@@ -68,26 +68,18 @@ export default function Methodology() {
             for incomplete reviews.
           </p>
 
-          <h2>What OBBBA attaches to it</h2>
+          <h2>What the law attaches to it</h2>
           <p>
             Section 10105 of the One Big Beautiful Bill Act (Pub. L. 119-21)
-            adds 7 U.S.C. 2013(a)(2): beginning FY2028, a state pays 0% of
-            benefit costs if its rate is under 6%, 5% if 6–&lt;8%, 10% if
-            8–&lt;10%, and 15% at 10% or above. For FY2028 a state elects its
-            FY2025 or FY2026 rate; from FY2029 the rate of the third preceding
-            fiscal year applies. If a state&apos;s FY2025 rate × 1.5 is at
-            least 20% (rate ≥ 13.33%), its first cost-share year is delayed to
-            FY2029; qualifying on the FY2026 rate delays it to FY2030. Seven
-            jurisdictions qualify on FY2025 rates:{" "}
-            {DATA.national.delayedStatesFY2028.join(", ")}.
-          </p>
-          <p>
-            These tiers are not hand-coded in the app: the provision is encoded
-            as a RuleSpec module and compiled by the Axiom Foundation&apos;s
-            open-source rules engine, which recomputes every state&apos;s band
-            and delay determination in your browser. The test suite executes
-            the compiled statute against a dense sweep of rates and all 53
-            published assignments.
+            added 7 U.S.C. 2013(a)(2), and section 4102 of the farm bill signed
+            on December 23, 2026 (H.R. 11270) amended it. From FY2030, a state
+            pays 0% of benefit costs if its rate is under 6%, 5% if 6–&lt;8%,
+            10% if 8–&lt;10%, and 15% at 10% or above. Each year uses the rate
+            of the third preceding fiscal year, so the FY2027 rate sets the
+            FY2030 share. The farm bill replaced an earlier version that
+            started in FY2028, let each state choose its FY2025 or FY2026 rate
+            for that year, and delayed the start for states with the highest
+            rates.
           </p>
 
           <h2>Sampling error</h2>
@@ -118,11 +110,10 @@ export default function Methodology() {
             observed rate were the truth, sampling error alone implies a
             distribution over what a re-measured rate would show. We model the
             measured rate as Normal(observed, SE), truncated at zero, and
-            integrate it over the statutory bands — splitting the 15% tier at
-            13.33% because draws above it delay billing rather than increase
-            it. Dollar figures multiply each band&apos;s share by FY2025
-            federal benefit issuance as a scale proxy; FY2028 issuance will
-            differ (OBBBA&apos;s eligibility changes are projected to reduce
+            integrate it over the statutory bands. Dollar figures multiply each
+            band&apos;s share by FY2025 federal benefit issuance as a scale
+            proxy; FY2030 issuance will differ (OBBBA&apos;s eligibility
+            changes are projected to reduce
             it). The &quot;noise-weighted&quot; cost is the
             probability-weighted average across bands; the band-flip risk is
             the chance a re-measured rate lands outside the published

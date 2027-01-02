@@ -6,8 +6,7 @@ import {
   bandFor,
   bandProbabilities,
   DATA,
-  DELAY_THRESHOLD,
-  expectedCostFY2028,
+  expectedCost,
   money,
   normalPdf,
   pct,
@@ -24,13 +23,7 @@ const RAMP: Record<BandKey, string> = {
   lt6: "color-mix(in oklab, var(--chart-1) 12%, var(--background))",
   b6to8: "color-mix(in oklab, var(--chart-1) 42%, var(--background))",
   b8to10: "color-mix(in oklab, var(--chart-1) 72%, var(--background))",
-  b10to13_33: "var(--chart-1)",
-  gte13_33:
-    "repeating-linear-gradient(45deg, var(--muted-foreground) 0 3px, var(--background) 3px 6px)",
-};
-const RAMP_SOLID: Record<BandKey, string> = {
-  ...RAMP,
-  gte13_33: "var(--muted-foreground)",
+  gte10: "var(--chart-1)",
 };
 
 const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
@@ -49,16 +42,14 @@ type Row = {
 export function ErrorRateExplorer() {
   const [sampleK, setSampleK] = useState(1);
   const [sortKey, setSortKey] = useState<SortKey>("expected");
-  const [expanded, setExpanded] = useState<string | null>("NY");
+  const [expanded, setExpanded] = useState<string | null>("MI");
 
   const rows = useMemo<Row[]>(() => {
     const list = DATA.states.map((s) => {
       const se = s.sePpt / Math.sqrt(sampleK);
       const probs = bandProbabilities(s.fy2025.per, se);
-      const point = s.delayedFY2028
-        ? 0
-        : shareFor(s.fy2025.per) * s.issuanceFY2025;
-      const expected = expectedCostFY2028(s.fy2025.per, se, s.issuanceFY2025);
+      const point = shareFor(s.fy2025.per) * s.issuanceFY2025;
+      const expected = expectedCost(s.fy2025.per, se, s.issuanceFY2025);
       const flip = 1 - probs[bandFor(s.fy2025.per).key];
       return { s, se, probs, point, expected, flip };
     });
@@ -94,7 +85,7 @@ export function ErrorRateExplorer() {
               <Th>FY17–25</Th>
               <Th>Band</Th>
               <Th>Where a re-measured rate lands</Th>
-              <Th className="text-right">FY28 cost</Th>
+              <Th className="text-right">Yearly cost</Th>
               <Th className="text-right">Noise-weighted</Th>
               <Th className="text-right">Band-flip risk</Th>
             </tr>
@@ -117,10 +108,9 @@ export function ErrorRateExplorer() {
       <p className="text-sm leading-6 text-[var(--muted-foreground)]">
         Dollar figures apply the statutory share to FY2025 federal benefit
         issuance ({money(DATA.national.issuanceFY2025)} nationally) as a scale
-        proxy for FY2028; actual FY2028 issuance will differ. States may elect
-        their FY2025 or FY2026 rate for FY2028 — FY2026 rates publish in June
-        2027, so every figure here uses FY2025, the only election-eligible year
-        published so far.
+        proxy. Issuance in FY2030 will differ. The first bills, for FY2030, use
+        FY2027 rates, which are due by June 30, 2028. Until then, every figure
+        here uses FY2025 rates, the latest published.
       </p>
     </div>
   );
@@ -178,8 +168,8 @@ function Controls({
           onChange={(e) => setSortKey(e.currentTarget.value as SortKey)}
           className="h-10 w-full rounded-[4px] border border-[var(--color-gray-400)] bg-[var(--background)] px-2 font-mono text-sm text-[var(--foreground)]"
         >
-          <option value="expected">Noise-weighted FY2028 cost</option>
-          <option value="point">FY2028 cost at published rate</option>
+          <option value="expected">Noise-weighted yearly cost</option>
+          <option value="point">Yearly cost at published rate</option>
           <option value="per">FY2025 error rate</option>
           <option value="flip">Band-flip risk</option>
           <option value="name">Name</option>
@@ -189,74 +179,45 @@ function Controls({
   );
 }
 
-type EngineState =
-  | { kind: "loading" }
-  | { kind: "verified"; engineVersion: string }
-  | { kind: "mismatch"; states: string[] }
-  | { kind: "unavailable" };
-
-/** Recompute every state's statutory share and delay determination from the
- * RuleSpec encoding of 7 U.S.C. 2013(a)(2), in this browser, and check them
- * against the published assignments shown in the table. */
+/** Recompute every state's statutory share from the RuleSpec encoding of
+ * 7 U.S.C. 2013(a)(2), in this browser, and check it against the assignments
+ * shown in the table. The encoding still states the law before H.R. 11270
+ * (same shares, earlier start), so the page says nothing when the two agree;
+ * the line that credits the engine returns with the module for the signed law
+ * (issue #1). A disagreement still shows. */
 function EngineVerification() {
-  const [state, setState] = useState<EngineState>({ kind: "loading" });
+  const [mismatched, setMismatched] = useState<string[]>([]);
 
   useEffect(() => {
     let cancelled = false;
     loadCostShareRuntime()
       .then((runtime) => {
         if (cancelled) return;
-        const mismatched = DATA.states
-          .filter((s) => {
-            const result = runtime.run(s.fy2025.per, s.issuanceFY2025);
-            return (
-              Math.abs(result.shareRate - s.share) > 1e-9 ||
-              result.delayed !== s.delayedFY2028
-            );
-          })
-          .map((s) => s.abbrev);
-        setState(
-          mismatched.length
-            ? { kind: "mismatch", states: mismatched }
-            : { kind: "verified", engineVersion: runtime.engineVersion },
+        setMismatched(
+          DATA.states
+            .filter((s) => {
+              const result = runtime.run(s.fy2025.per, s.issuanceFY2025);
+              return Math.abs(result.shareRate - s.share) > 1e-9;
+            })
+            .map((s) => s.abbrev),
         );
       })
       .catch(() => {
-        if (!cancelled) setState({ kind: "unavailable" });
+        // Without the engine there is nothing to compare; the table stands.
       });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  if (state.kind === "unavailable") return null;
+  if (mismatched.length === 0) return null;
 
   return (
     <p
-      className={`font-mono text-xs leading-5 ${
-        state.kind === "mismatch"
-          ? "text-[var(--text-error)]"
-          : "text-[var(--muted-foreground)]"
-      }`}
+      className="font-mono text-xs leading-5 text-[var(--text-error)]"
       aria-live="polite"
     >
-      {state.kind === "loading" &&
-        "Recomputing statutory assignments from the RuleSpec encoding of 7 U.S.C. 2013(a)(2) in your browser…"}
-      {state.kind === "verified" && (
-        <>
-          ✓ All 53 band and delay assignments recomputed in this browser by the
-          Axiom rules engine v{state.engineVersion} from the{" "}
-          <a
-            href="https://github.com/PolicyEngine/snap-payment-error-rates/blob/main/public/rulespec/us/statutes/7/2013/a/2.yaml"
-            className="underline decoration-[var(--color-gray-400)] underline-offset-2 hover:text-[var(--primary)]"
-          >
-            RuleSpec encoding
-          </a>{" "}
-          of 7 U.S.C. 2013(a)(2) — no calculation API called.
-        </>
-      )}
-      {state.kind === "mismatch" &&
-        `Engine disagreement for: ${state.states.join(", ")} — treat table assignments as unverified.`}
+      {`Engine disagreement for: ${mismatched.join(", ")} — treat table assignments as unverified.`}
     </p>
   );
 }
@@ -273,7 +234,7 @@ function BandLegend() {
             className="inline-block h-3 w-3 rounded-[2px] border border-[var(--border)]"
             style={{ background: RAMP[b.key] }}
           />
-          {b.label} → {b.delayed ? "delayed" : pct(b.share)}
+          {b.label} → {pct(b.share)}
         </span>
       ))}
     </div>
@@ -318,11 +279,6 @@ function StateRows({
       >
         <td className="px-3 py-2.5 font-semibold text-[var(--foreground)]">
           {s.name}
-          {s.delayedFY2028 && (
-            <span className="ml-2 rounded-full border border-[var(--color-gray-400)] px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-              delayed
-            </span>
-          )}
         </td>
         <td className="px-3 py-2.5">
           <span className="font-mono text-[var(--foreground)]">
@@ -430,7 +386,7 @@ function StackedBar({ probs }: { probs: Record<BandKey, number> }) {
       {BANDS.filter((b) => probs[b.key] >= 0.005).map((b) => (
         <span
           key={b.key}
-          title={`${b.label} (${b.delayed ? "delayed" : `${pct(b.share)} share`}): ${pct(probs[b.key])} chance`}
+          title={`${b.label} (${pct(b.share)} share): ${pct(probs[b.key])} chance`}
           className="h-full border-r border-[var(--card)] last:border-r-0"
           style={{ width: `${probs[b.key] * 100}%`, background: RAMP[b.key] }}
         />
@@ -454,18 +410,16 @@ function Detail({ row, se, sampleK }: { row: Row; se: number; sampleK: number })
           Measured rate {per.toFixed(2)}% from a review of {s.qc.n.toLocaleString()}{" "}
           cases (FY2024 sample; SE ≈ {se.toFixed(2)}ppt
           {sampleK !== 1 ? ` at ${sampleK}× the sample` : ""}).{" "}
-          {s.delayedFY2028
-            ? "Published rate ≥13.33%: the first cost-share year is delayed to FY2029, so FY2028 billing is $0 regardless of noise."
-            : noiseRatio !== null && noiseRatio <= 1.5
-              ? `Its FY2022–25 year-to-year swing (SD ${s.yoy.sdRecent}ppt) is ${noiseRatio}× what sampling noise alone predicts — measured movement is mostly noise.`
-              : noiseRatio !== null
-                ? `Its FY2022–25 swing (SD ${s.yoy.sdRecent}ppt) is ${noiseRatio}× sampling noise — more movement than noise explains, consistent with real administrative change.`
-                : ""}
+          {noiseRatio !== null && noiseRatio <= 1.5
+            ? `Its FY2022–25 year-to-year swing (SD ${s.yoy.sdRecent}ppt) is ${noiseRatio}× what sampling noise alone predicts — measured movement is mostly noise.`
+            : noiseRatio !== null
+              ? `Its FY2022–25 swing (SD ${s.yoy.sdRecent}ppt) is ${noiseRatio}× sampling noise — more movement than noise explains, consistent with real administrative change.`
+              : ""}
         </p>
       </div>
       <div>
         <p className="mb-2 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
-          FY2028 outcome by band — FY2025 issuance {money(s.issuanceFY2025)}
+          Yearly cost by band — FY2025 issuance {money(s.issuanceFY2025)}
         </p>
         <table className="w-full border-collapse text-sm">
           <thead>
@@ -478,7 +432,7 @@ function Detail({ row, se, sampleK }: { row: Row; se: number; sampleK: number })
           </thead>
           <tbody>
             {BANDS.map((b) => {
-              const cost = b.delayed ? 0 : b.share * s.issuanceFY2025;
+              const cost = b.share * s.issuanceFY2025;
               const current = bandFor(per).key === b.key;
               return (
                 <tr
@@ -498,7 +452,7 @@ function Detail({ row, se, sampleK }: { row: Row; se: number; sampleK: number })
                     </span>
                   </td>
                   <td className="py-1.5 pr-2 font-mono text-xs text-[var(--color-gray-600)]">
-                    {b.delayed ? "delayed" : pct(b.share)}
+                    {pct(b.share)}
                   </td>
                   <td className="py-1.5 pr-2 text-right font-mono text-[var(--foreground)]">
                     {probs[b.key] < 0.005 && probs[b.key] > 0
@@ -506,7 +460,7 @@ function Detail({ row, se, sampleK }: { row: Row; se: number; sampleK: number })
                       : pct(probs[b.key])}
                   </td>
                   <td className="py-1.5 text-right font-mono text-[var(--foreground)]">
-                    {b.delayed ? "$0 in FY28" : money(cost)}
+                    {money(cost)}
                   </td>
                 </tr>
               );
@@ -514,7 +468,7 @@ function Detail({ row, se, sampleK }: { row: Row; se: number; sampleK: number })
           </tbody>
         </table>
         <p className="mt-3 text-sm leading-6 text-[var(--color-gray-600)]">
-          Noise-weighted FY2028 cost:{" "}
+          Noise-weighted yearly cost:{" "}
           <span className="font-mono font-semibold text-[var(--foreground)]">
             {money(row.expected)}
           </span>{" "}
@@ -529,11 +483,7 @@ function Detail({ row, se, sampleK }: { row: Row; se: number; sampleK: number })
  * curve it will show (0.5× sample), so dragging the slider visibly tightens
  * the distribution against a constant axis instead of rescaling it. */
 function detailXMax(s: StateRecord): number {
-  return Math.max(
-    16,
-    s.fy2025.per + 4 * (s.sePpt * Math.SQRT2),
-    DELAY_THRESHOLD + 1.5,
-  );
+  return Math.max(16, s.fy2025.per + 4 * (s.sePpt * Math.SQRT2));
 }
 
 function DensityChart({
@@ -559,7 +509,7 @@ function DensityChart({
     return `${i === 0 ? "M" : "L"}${x(v).toFixed(1)},${y(normalPdf(v, per, se)).toFixed(1)}`;
   }).join(" ");
   const baseline = height - pad.bottom;
-  const ticks = [0, 6, 8, 10, DELAY_THRESHOLD, Math.round(xMax)];
+  const ticks = [0, 6, 8, 10, Math.round(xMax)];
   return (
     <div className="max-w-full overflow-x-auto">
       <svg
@@ -568,18 +518,6 @@ function DensityChart({
         aria-label={`Sampling distribution of the measured payment error rate around ${per.toFixed(2)}%`}
         className="h-[170px] w-full min-w-[420px] rounded-[4px] border border-[var(--border)] bg-[var(--card)]"
       >
-        <defs>
-          <pattern
-            id="delay-hatch"
-            width="6"
-            height="6"
-            patternTransform="rotate(45)"
-            patternUnits="userSpaceOnUse"
-          >
-            <rect width="6" height="6" fill="var(--card)" />
-            <rect width="2.5" height="6" fill="var(--muted-foreground)" opacity="0.45" />
-          </pattern>
-        </defs>
         {BANDS.map((b) => {
           const lo = x(b.lo);
           const hi = x(b.hi === Infinity ? xMax : b.hi);
@@ -590,12 +528,8 @@ function DensityChart({
               y={pad.top}
               width={Math.max(0, hi - lo)}
               height={baseline - pad.top}
-              fill={
-                b.delayed
-                  ? "url(#delay-hatch)"
-                  : RAMP_SOLID[b.key]
-              }
-              opacity={b.delayed ? 0.5 : 0.18}
+              fill={RAMP[b.key]}
+              opacity={0.18}
             />
           );
         })}
@@ -637,7 +571,7 @@ function DensityChart({
               textAnchor="middle"
               className="fill-[var(--muted-foreground)] font-mono text-[10px]"
             >
-              {t === DELAY_THRESHOLD ? "13.33" : t}%
+              {t}%
             </text>
           </g>
         ))}
